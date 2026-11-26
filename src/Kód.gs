@@ -555,6 +555,7 @@ function korSzur_(admin, a) {
   Object.keys(a.koltseg || {}).forEach(function (o) { if (kor.obj[kis_(o)]) ko[o] = a.koltseg[o]; });
   a.koltseg = ko;
   a.zaras = (a.zaras || []).filter(function (z) { return lat(z.kod, z.obj); });
+  a.jelen = (a.jelen || []).filter(function (j) { return lat(j.kod, j.obj); });
   a.eszkozKerelmek = [];
   if (a.csoportok && a.csoportok.length) {
     a.csoportok = a.csoportok.filter(function (g) { return !g.vezetok && kor.ter[kis_(g.cim)]; });
@@ -659,7 +660,8 @@ function vezetoAdat(munkamenet) {
     const s = {
       t: t, nap: Utilities.formatDate(r[0], TZ, 'yyyy.MM.dd'), dKod: String(r[3]), dNev: String(r[4]),
       oKod: String(r[5]), oNev: String(r[6]), tipus: String(r[7]), statusz: String(r[8]), tav: Number(r[9]) || 0,
-      kesett: Number((/Késés: (\d+) perc/.exec(String(r[13] || '')) || [])[1]) || 0
+      kesett: Number((/Késés: (\d+) perc/.exec(String(r[13] || '')) || [])[1]) || 0,
+      megj: String(r[13] || '')
     };
     if (s.statusz === 'Elfogadva') {
       sorok.push(s);
@@ -706,6 +708,22 @@ function vezetoAdat(munkamenet) {
     }
   });
   zaras.sort(function (a, b) { return a.vegMs - b.vegMs || a.nev.localeCompare(b.nev, 'hu'); });
+
+  // Jelenlét-igazolás állapota a bent lévőknél: a vezető lássa, kinek kell most megnyomnia a JELEN VAGYOK gombot.
+  // allapot: 'most' (nyitva, még nem igazolta) · 'kesobb' (még nem nyílt meg) · 'kesz' (igazolta) · 'lejart' (levonás lesz)
+  const jelen = [], jelenSorrend = { most: 0, lejart: 1, kesobb: 2, kesz: 3 };
+  const igazolasok = jelenIgazolasok_();
+  bent.forEach(function (b) {
+    const s = nyitott[b.kod];
+    if (!s) return;
+    const ab = jelenAblak_(s.oNev, s.oKod, new Date(s.t), s.dKod, s.megj);
+    if (!ab) return;
+    const kesz = igazolasok[s.dKod + '|' + s.t];
+    const allapot = kesz ? 'kesz' : (most > ab.lejar ? 'lejart' : (most >= ab.nyit ? 'most' : 'kesobb'));
+    jelen.push({ kod: b.kod, nev: b.nev, obj: b.obj, allapot: allapot, nyit: hm(ab.nyit), lejar: hm(ab.lejar),
+      nyitMs: ab.nyit, kesz: kesz ? hm(kesz) : '', levonas: JELEN_LEVONAS_PERC });
+  });
+  jelen.sort(function (a, b) { return jelenSorrend[a.allapot] - jelenSorrend[b.allapot] || a.nyitMs - b.nyitMs || a.nev.localeCompare(b.nev, 'hu'); });
   const figyelmeztetes = hianyzoTavozasok_(figyeloErtekek_().ora).map(function (e) {
     return { kod: e.dKod, nev: e.dNev, obj: e.oNev, erk: Utilities.formatDate(new Date(e.t), TZ, 'MM.dd. HH:mm'), ok: e.ok };
   });
@@ -777,6 +795,7 @@ function vezetoAdat(munkamenet) {
     figyelmeztetes: figyelmeztetes,
     eszkozKerelmek: eszkozKerelmek_(),
     zaras: zaras,
+    jelen: jelen,
     elutasitva: elutasitva.reverse(),
     nemJott: nemJott
   });

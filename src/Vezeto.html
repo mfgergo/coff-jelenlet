@@ -41,6 +41,11 @@
   .allapot { width: 10px; height: 10px; border-radius: 99px; flex-shrink: 0; background: #D1D5DB; }
   .allapot.bent { background: #0F766E; animation: villog 1.6s infinite; }
   .allapot.vegzett { background: #93C5BD; }
+  .allapot.jelen-most { background: #DC2626; animation: villog 1.2s infinite; }
+  .allapot.jelen-lejart { background: #7F1D1D; }
+  .allapot.jelen-kesz { background: #0F766E; }
+  .piros { color: #B91C1C; }
+  .zold { color: #0F766E; }
   .nev { font-weight: 600; font-size: 16px; }
   .jel { display: inline-block; margin-left: 6px; min-width: 18px; text-align: center; font-size: 11px; font-weight: 700; line-height: 16px; padding: 0 4px; border-radius: 4px; vertical-align: 2px; text-decoration: none; }
   .jel-B { background: #DDF1EC; color: #0E6B5B; }
@@ -163,6 +168,12 @@
     <h2 style="color:#991B1B">⏰ Hamarosan vége a műszaknak</h2>
     <div style="font-size:14px;color:#991B1B;font-weight:600;margin-bottom:4px">Ők még be vannak jelentkezve. Ha valaki már hazament, állítsd le most.</div>
     <div class="lista" id="l-zaras"></div>
+  </div>
+
+  <div class="kartya hidden" id="k-jelen">
+    <h2 id="jelen-cim">Jelenlét-igazolás</h2>
+    <div id="jelen-magyaraz" style="font-size:14px;color:#374151;margin-bottom:4px;line-height:1.45">A műszak utolsó 20 percében a takarítónak meg kell nyomnia a telefonján a <b>JELEN VAGYOK</b> gombot, különben 30 percet levonunk. Az app nem tud értesítést küldeni, ezért szólj nekik.</div>
+    <div class="lista" id="l-jelen"></div>
   </div>
 
   <div class="kartya riaszt hidden" id="k-eszk">
@@ -564,6 +575,28 @@ let MUNKAMENET = null, ADAT = null, ELTOLAS = 0, ORAK = [], valasztott = null, O
       lz.appendChild(s);
     });
     document.getElementById('k-zaras').classList.toggle('hidden', !zaras.length);
+
+    // Jelenlét-igazolás: kinek kell most megnyomnia a JELEN VAGYOK gombot
+    const lj = document.getElementById('l-jelen'); lj.innerHTML = '';
+    const jelen = v.jelen || [];
+    const jelenMost = jelen.filter(j => j.allapot === 'most').length;
+    jelen.forEach(j => {
+      let resz, jobb, jcls;
+      if (j.allapot === 'most') { resz = j.obj + ' · MOST kell megnyomnia, ' + j.lejar + '-ig'; jobb = 'eddig ' + j.lejar; jcls = 'piros'; }
+      else if (j.allapot === 'lejart') { resz = j.obj + ' · nem igazolta (' + j.lejar + '-ig lehetett)'; jobb = '−' + j.levonas + ' perc'; jcls = 'piros'; }
+      else if (j.allapot === 'kesz') { resz = j.obj + ' · igazolta'; jobb = '✓ ' + j.kesz; jcls = 'zold'; }
+      else { resz = j.obj + ' · gomb ' + j.nyit + '–' + j.lejar + ' között'; jobb = j.nyit + '-tól'; jcls = 'halvany'; }
+      const [s] = sor(j.nev, resz, jobb, jcls, 'jelen-' + j.allapot);
+      lj.appendChild(s);
+    });
+    const kj = document.getElementById('k-jelen');
+    kj.classList.toggle('hidden', !jelen.length);
+    kj.style.background = jelenMost ? '#FEF2F2' : '';
+    kj.style.borderColor = jelenMost ? '#DC2626' : '';
+    kj.style.borderWidth = jelenMost ? '2px' : '';
+    const jc = document.getElementById('jelen-cim');
+    jc.textContent = jelenMost ? '🔔 Jelenlét-igazolás – most ' + jelenMost + ' főnek kell megnyomnia' : 'Jelenlét-igazolás';
+    jc.style.color = jelenMost ? '#991B1B' : '';
 
     const lc = document.getElementById('l-csapat'); lc.innerHTML = ''; ORAK = []; OSSZ = []; KOLTSEG = [];
     window.NYITVA = window.NYITVA || {};

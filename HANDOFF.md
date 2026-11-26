@@ -39,5 +39,7 @@ _Utoljára frissítve: 2026-11-26_
   viszont **7 műszakból vontunk le 30 percet** (Napi jelenlét lap).
 - Ok valószínűleg: a webapp nem tud értesítést küldeni, a gomb csak akkor látszik, ha a takarító
   pont az utolsó 20 percben megnyitja az appot. Ezt senki nem tudja / nem teszi meg.
-- Döntés kell: tájékoztatni a takarítókat; szélesebb ablak; emlékeztető (pl. e-mail/SMS a vezetőnek);
-  vagy a levonás felfüggesztése, amíg nem működik. A már levont 30 percek visszaírása is kérdés.
+- **Döntés (2026-11-26): a vezetői felületen jelenjen meg** (nem e-mail). Megcsinálva: „Jelenlét-igazolás”
+  kártya a Vezeto.html-ben (állapotok: most / később / igazolta / lejárt), a `vezetoAdat` `jelen` mezője.
+  **Élesítésre vár** – Kód.gs és Vezeto.html bemásolása + Új verzió.
+- Nyitott: a már levont 7 × 30 perc visszaírása?
