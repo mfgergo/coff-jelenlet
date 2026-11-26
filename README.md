@@ -3,14 +3,14 @@
 Forrás: a claude.ai chatben készült „Coff Jelenlét – technikai dokumentáció” (2026-11-18, élő verzió: 25.)
 és a „Coff Cleaning – QR jelenléti app képernyők” design.
 
-> **Hiányzik a tényleges kód.** A `Code.gs`, `Index.html` és `Admin.html` a Google Apps Scriptben él
-> (a mfg.coffapp@gmail.com fiókban), ezt innen nem érem el. Másold be őket a `src/` mappába.
+> A kód a Google Apps Scriptből lett letöltve (2026-11-26). Az élő verzió továbbra is ott fut:
+> projekt ID `1yGZ1yOugIqHPACGta8ivDhW4kKNX3YzpPsU_bNNIWeZEisuFq55aC_68`.
 
 > A lenti dokumentáció a 2026-11-18-i állapot. A táblázat azóta bővült, a mostani szerkezet: `docs/adatszerkezet.md`.
 
 ## Mappák
 - `design/` – a képernyőtervek (név választás, főképernyő, siker, hiba, QR-plakát, vezetői táblázat)
-- `src/` – ide kerül az Apps Script kód (`Code.gs`, `Index.html`, `Admin.html`)
+- `src/` – az Apps Script kód: `Kód.gs` (backend), `Index.html` (takarítói felület), `Vezeto.html` (vezetői/admin felület), `appsscript.json`
 
 ## 1. Mi ez?
 QR-kódos érkezés–távozás rögzítő webapp a Coff Cleaning takarítóinak. A takarító a saját telefonjával

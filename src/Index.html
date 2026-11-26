@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #F6F7F5; color: #16211E; }
+  .wrap { min-height: 100vh; display: flex; flex-direction: column; gap: 18px; padding: 28px 20px 24px; max-width: 480px; margin: 0 auto; }
+  .brand { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: #0F766E; }
+  h1 { font-size: 26px; margin: 0; }
+  .muted { color: #4B5563; font-size: 15px; line-height: 1.45; }
+  .card { background: #fff; border: 1px solid #E3E6E2; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .label { font-size: 12px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: .06em; }
+  .obj { font-size: 18px; font-weight: 600; }
+  .grow { flex-grow: 1; }
+  button { font-family: inherit; cursor: pointer; border-radius: 20px; }
+  .big { height: 120px; border: none; background: #0F766E; color: #fff; font-size: 28px; font-weight: 800; letter-spacing: .04em; }
+  .out { height: 84px; border: 2px solid #16211E; background: #fff; color: #16211E; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+  .primary { height: 60px; border: none; background: #0F766E; color: #fff; font-size: 18px; font-weight: 700; }
+  .dark { height: 60px; border: none; background: #16211E; color: #fff; font-size: 18px; font-weight: 700; }
+  .name { height: 54px; border: 1px solid #D5D9D4; background: #fff; border-radius: 14px; font-size: 17px; text-align: left; padding: 0 16px; color: #16211E; }
+  .name.sel { border: 2px solid #0F766E; background: #E6F3F1; font-weight: 600; }
+  .names { display: flex; flex-direction: column; gap: 10px; }
+  .pin { height: 64px; border: 2px solid #D5D9D4; border-radius: 14px; font-size: 30px; letter-spacing: .5em; text-align: center; font-family: inherit; width: 100%; }
+  .pin:focus { outline: none; border-color: #0F766E; }
+  .err { color: #9A3412; font-size: 15px; font-weight: 600; margin: 0; }
+  button:disabled { opacity: .5; }
+  .center { text-align: center; align-items: center; }
+  .ok { background: #0F766E; color: #fff; min-height: 100vh; }
+  .ok .muted { color: #E6F3F1; }
+  .time { font-size: 60px; font-weight: 700; line-height: 1; }
+  .circle { width: 120px; height: 120px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 800; }
+  .stopper { font-size: 52px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .fut { background: #E6F3F1; border-color: #9FD4CC; }
+  .fut .stopper { color: #0F766E; }
+  .pont { display: inline-block; width: 10px; height: 10px; border-radius: 99px; background: #0F766E; margin-right: 6px; animation: villog 1.6s infinite; }
+  @keyframes villog { 50% { opacity: .25; } }
+  .hidden { display: none !important; }
+  .frissit { font-family: inherit; font-size: 15px; font-weight: 600; border: 1.5px solid #0F766E; color: #0F766E; background: #fff; border-radius: 12px; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+.chipek { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 14px; font-weight: 600; padding: 9px 13px; border: 1.5px solid #D5D9D4; background: #fff; color: #4B5563; border-radius: 999px; }
+  .chip.sel { border-color: #0F766E; background: #E6F3F1; color: #0F766E; }
+  .datumok { display: flex; gap: 10px; }
+  .datumok label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: .06em; }
+  .datumok label { min-width: 0; }
+  .datumok input { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; height: 46px; border: 1.5px solid #D5D9D4; border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 16px; background: #fff; width: 100%; color: #16211E; }
+  .racs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .racs .fej { font-size: 11px; font-weight: 700; color: #6B7280; text-align: center; text-transform: uppercase; padding-bottom: 2px; }
+  .nap { border-radius: 10px; background: #F3F4F2; min-height: 58px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .nap .sz { font-size: 11px; color: #6B7280; white-space: nowrap; }
+  .nap .o { font-size: 15px; font-weight: 700; color: #9CA3AF; }
+  .nap.van { background: #E6F3F1; }
+  .nap.van .o { color: #0F766E; }
+  .nap.jel { background: #FDEBD3; }
+  .nap.jel .o { color: #9A3412; }
+  .nap.ma { box-shadow: inset 0 0 0 2px #0F766E; }
+  .nap.kiv { box-shadow: inset 0 0 0 2px #16211E; }
+.racs { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .nap.hsel { background: #0F766E !important; box-shadow: none !important; }
+  .nap.hsel .sz, .nap.hsel .o { color: #fff !important; }
+  .huzas-tipp { font-size: 12px; color: #6B7280; text-align: center; margin-top: 8px; }
+.nap .o.elo { font-size: 12px; color: #0F766E; letter-spacing: -.02em; }
+  .nap.fut { background: #E6F3F1; box-shadow: inset 0 0 0 2px #0F766E; }
+</style>
+</head>
+<body>
+
+<!-- Betöltés / várakozás -->
+<div id="v-toltes" class="wrap center">
+  <div class="grow"></div>
+  <span class="brand">COFF CLEANING</span>
+  <p class="muted" id="toltes-szoveg">Betöltés…</p>
+  <div class="grow"></div>
+</div>
+
+<!-- Hiba -->
+<div id="v-hiba" class="wrap center hidden">
+  <span class="brand" style="align-self:flex-start">COFF CLEANING</span>
+  <div class="grow"></div>
+  <div class="circle" style="background:#FDEBD3;color:#9A3412">!</div>
+  <h1 id="hiba-cim" style="text-align:center">Hiba</h1>
+  <p class="muted" id="hiba-szoveg" style="text-align:center"></p>
+  <div class="grow"></div>
+  <button class="dark" style="width:100%" onclick="location.reload()">Újratöltés</button>
+</div>
+
+<!-- Belépés: PIN minden alkalommal -->
+<div id="v-reg" class="wrap hidden">
+  <span class="brand">COFF CLEANING</span>
+  <div>
+    <div class="label">Azonosítás</div>
+    <h1 id="reg-cim">Írd be a PIN-kódod</h1>
+    <p class="muted" id="reg-obj"></p>
+  </div>
+  <div id="reg-hely" class="hidden" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div id="reg-pin-resz" style="display:flex;flex-direction:column;gap:8px">
+    <button class="frissit hidden" id="reg-vissza" style="align-self:flex-start;padding:8px 14px;font-size:15px" onclick="regPinMutat(false)">‹ Másik helyszín</button>
+    <input id="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+    <p class="err" id="pin-hiba"></p>
+  </div>
+  <div class="card muted" id="reg-info" style="font-size:14px">A 4 jegyű PIN-kódot a területi vezetőtől kapod. Hetente egyszer kell megadnod, utána a telefonod 7 napig megjegyez.</div>
+  <div class="grow"></div>
+  <button class="primary" id="mentes" disabled onclick="mentes()">Tovább</button>
+</div>
+
+<!-- Főképernyő -->
+<div id="v-fo" class="wrap hidden">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <span class="brand" style="margin-top:12px">COFF CLEANING</span>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+      <button class="frissit" onclick="betolt()">Frissítés</button>
+      <a class="frissit hidden" id="admin-link" target="_top" href="#" style="text-decoration:none;display:inline-block">Admin felület ›</a>
+    </div>
+  </div>
+  <div>
+    <h1 id="udv"></h1>
+    <p class="muted hidden" id="nem-te" style="margin:4px 0 0;font-size:14px">Nem te vagy? Ne rögzíts semmit, szólj a területi vezetőnek.</p>
+    <p class="muted" id="datum" style="margin:4px 0 0"></p>
+  </div>
+  <div class="card hidden" id="fuggo-figy" style="border:2px solid #D97706;background:#FFF7ED;color:#9A3412;font-weight:700;font-size:16px"></div>
+  <div class="card">
+    <span class="label">Objektum</span>
+    <span class="obj" id="fo-obj"></span>
+    <span class="muted" id="utolso" style="font-size:14px"></span>
+    <span class="hidden" id="tav-rogz" style="font-weight:700;color:#0F766E;font-size:16px"></span>
+  </div>
+  <div class="card fut hidden" id="fut-kartya">
+    <span class="label"><span class="pont"></span>Munkában vagy</span>
+    <span class="hidden" id="fut-rogz" style="font-weight:700;color:#0F766E;font-size:16px"></span>
+    <div class="stopper" id="fut-ido">0:00:00</div>
+    <span class="muted" id="fut-info" style="font-size:14px"></span>
+  </div>
+  <div class="card hidden" id="jelen-kartya" style="border:2px solid #D97706;background:#FFF7ED">
+ <span class="label" style="color:#9A3412">Jelenlét-ellenőrzés</span>
+ <span id="jelen-szoveg" style="font-size:16px;font-weight:600;color:#9A3412;line-height:1.4"></span>
+ <button class="big hidden" id="jelen-gomb" style="height:84px;font-size:24px;background:#D97706" onclick="jelenNyom()">JELEN VAGYOK</button>
+ </div>
+ <button class="frissit hidden" id="hely-gomb" style="width:100%;padding:13px 14px;font-size:16px" onclick="helyValaszt()">📍 Másik helyszínen dolgozom</button>
+ <button class="frissit" style="width:100%;padding:13px 14px;font-size:16px" onclick="ikonUtmutato(function(){})">📲 Hogyan tedd ki a főképernyőre?</button>
+  <div class="grow"></div>
+  <button class="big" id="erk-gomb" onclick="megerosit('Érkezés')">ÉRKEZÉS</button>
+  <button class="out hidden" id="tav-gomb" onclick="megerosit('Távozás')">TÁVOZÁS</button>
+  <p class="muted" style="text-align:center;font-size:13px;margin:0">Nem te vagy? Szólj a területi vezetőnek.</p>
+</div>
+
+<!-- Sikeres rögzítés -->
+<div id="v-ok" class="wrap center ok hidden">
+  <span class="brand" style="color:#fff;align-self:flex-start">COFF CLEANING</span>
+  <div class="grow"></div>
+  <div class="circle" style="background:#fff;color:#0F766E">✓</div>
+  <h1 id="ok-cim" style="text-align:center"></h1>
+  <div class="time" id="ok-ido"></div>
+  <p class="muted" id="ok-info" style="text-align:center"></p>
+  <div class="hidden" id="ok-stopper-blokk" style="text-align:center">
+    <span class="label" style="color:#E6F3F1">Eltelt idő</span>
+    <div class="stopper" id="ok-stopper">0:00:00</div>
+  </div>
+  <div class="grow"></div>
+  <button class="primary" style="width:100%;border:2px solid #fff;background:transparent" onclick="betolt()">Kész</button>
+</div>
+
+<!-- Elutasítva -->
+<div id="v-tav" class="wrap center hidden">
+  <span class="brand" style="align-self:flex-start">COFF CLEANING</span>
+  <div class="grow"></div>
+  <div class="circle" style="background:#FDEBD3;color:#9A3412">!</div>
+  <h1 style="text-align:center" id="tav-cim">Nem vagy az objektum közelében</h1>
+  <div class="hidden" id="tav-figy" style="width:100%;background:#FEE2E2;border:2px solid #DC2626;color:#991B1B;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;text-align:center;line-height:1.4">⚠ NEM állt le a munkaidőd!<br><span style="font-weight:600;font-size:15px">A stopper tovább fut. Menj vissza a helyszínre, és ott nyomd meg újra a Távozás gombot, vagy írd be lent, miért nem a helyszínen állítod le.</span></div>
+  <div class="hidden" id="indok-blokk" style="width:100%;text-align:left">
+    <label for="indok-mezo" style="display:block;font-weight:700;font-size:16px;margin:4px 0 8px;color:#111827">Miért nem a helyszínen állítod le?</label>
+    <textarea id="indok-mezo" rows="3" maxlength="300" placeholder="Pl. elfelejtettem kijelentkezni, már úton vagyok hazafelé" style="width:100%;box-sizing:border-box;padding:12px;border:2px solid #D1D5DB;border-radius:12px;font-size:16px;font-family:inherit;resize:vertical"></textarea>
+    <div id="indok-hiba" class="hidden" style="color:#991B1B;font-size:14px;font-weight:600;margin-top:6px">Írd be az indokot (legalább pár szót).</div>
+    <button id="indok-gomb" style="margin-top:10px;width:100%;padding:15px;border:0;border-radius:14px;background:#16211E;color:#fff;font-size:17px;font-weight:700;font-family:inherit" onclick="indokkalLeallit()">Leállítom indokkal</button>
+    <div class="muted" style="font-size:13px;margin-top:6px">Az indokot a vezetőd látja.</div>
+  </div>
+  <p class="muted" id="tav-szoveg" style="text-align:center"></p>
+  <div class="card muted" style="font-size:14px;width:100%"><b>Ott vagy, mégsem engedi?</b> Épületen belül gyenge lehet a GPS. Állj az ablakhoz vagy a bejárathoz, és próbáld újra.</div>
+  <div class="grow"></div>
+  <button class="dark" style="width:100%" onclick="betolt()">Újrapróbálom</button>
+</div>
+
+<!-- Ledolgozott órák naptár -->
+<div id="v-naptar" class="wrap hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <span class="brand">COFF CLEANING</span>
+    <button class="frissit" onclick="naptarBezar()">‹ Vissza</button>
+  </div>
+  <div>
+    <h1>Ledolgozott órák</h1>
+    <p class="muted" id="nap-nev" style="margin:4px 0 0"></p>
+  </div>
+  <div class="chipek">
+    <button class="chip" data-g="het" onclick="naptarGyors('het')">Ez a hét (sze–k)</button>
+    <button class="chip" data-g="elozoHet" onclick="naptarGyors('elozoHet')">Előző hét (sze–k)</button>
+    <button class="chip" data-g="ho" onclick="naptarGyors('ho')">Ez a hónap</button>
+    <button class="chip" data-g="elozoHo" onclick="naptarGyors('elozoHo')">Előző hónap</button>
+  </div>
+  <div class="datumok">
+    <label>Ettől<input type="date" id="nap-tol"></label>
+    <label>Eddig<input type="date" id="nap-ig"></label>
+  </div>
+  <div class="card" style="padding:10px"><div class="racs" id="nap-racs"></div><div class="huzas-tipp">Tartsd egy pillanatig az ujjad egy napon, majd húzd végig: alul látod a kijelölt napok összes óráját.</div></div>
+  <div class="card muted hidden" id="nap-reszlet" style="font-size:15px;color:#16211E"></div>
+  <div class="card" id="nap-ossz"></div>
+</div>
+
+<script>
+  let OBJ = <?= objKod ?>; // a PIN előtti helyszínválasztás átírhatja
+  let valasztott = null;
+
+  function eszkozId() {
+    let id = null;
+    try { id = localStorage.getItem('coff_eszkoz'); } catch (e) {}
+    if (!id || !/^[a-f0-9]{32}$/.test(id)) {
+      const b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      id = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+      try { localStorage.setItem('coff_eszkoz', id); } catch (e) {}
+    }
+    return id;
+  }
+  const ESZKOZ = eszkozId();
+
+  /* A telefon jellemzőiből képzett ujjlenyomat: ha a böngésző elfelejti az azonosítót, ebből ismerjük fel újra. */
+  function ujjlenyomat() {
+    const ua = navigator.userAgent || '';
+    const plat = /iPhone/.test(ua) ? 'iphone' : /iPad/.test(ua) ? 'ipad' : /Android/.test(ua) ? 'android' : 'egyeb';
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    const w = screen.width || 0, h = screen.height || 0;
+    const s = [plat, Math.min(w, h), Math.max(w, h), window.devicePixelRatio || 1, navigator.hardwareConcurrency || 0,
+      navigator.deviceMemory || 0, navigator.maxTouchPoints || 0, tz].join('|');
+    function fnv(str, seed) {
+      let x = seed >>> 0;
+      for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
+      return x.toString(16).padStart(8, '0');
+    }
+    return fnv(s, 2166136261) + fnv(s + '#coff', 2166136261 ^ 0x5bd1e995);
+  }
+  const UJJ = ujjlenyomat();
+  let FRISS = true;
+
+  function mutat(id) {
+    document.querySelectorAll('body > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+  function hiba(cim, szoveg) {
+    document.getElementById('hiba-cim').textContent = cim;
+    const hsz = document.getElementById('hiba-szoveg');
+    hsz.textContent = szoveg;
+    hsz.style.whiteSpace = 'pre-line';
+    hsz.style.textAlign = szoveg.indexOf('\n') >= 0 ? 'left' : 'center';
+    mutat('v-hiba');
+  }
+  function szerverHiba(e) { FOLYAMATBAN = false; fuggoTorol(); gombokVissza(); szerverHiba2(e); }
+  function szerverHiba2(e) { hiba('Hiba történt', 'Ellenőrizd a netet, és próbáld újra. (' + (e && e.message || e) + ')'); }
+  /* ---- Stopper: a szerver által rögzített érkezéstől számol, így újratöltés vagy lezárt képernyő után is pontos ---- */
+  let STOPPER = null, KEZDES = null, ELTOLAS = 0;
+  function oraPercMp(ms) {
+    const mp = Math.max(0, Math.floor(ms / 1000));
+    const o = Math.floor(mp / 3600), p = Math.floor(mp / 60) % 60, s = mp % 60;
+    return o + ':' + String(p).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  function stopperFrissit() {
+    if (KEZDES === null) return;
+    if (Date.now() + ELTOLAS - KEZDES >= 6 * 3600000 && Date.now() - (window.AUTO_PROBA || 0) > 60000) { window.AUTO_PROBA = Date.now(); stopperAllj(); ujraszinkron(); return; }
+    jelenFrissit();
+ const t = oraPercMp(Date.now() + ELTOLAS - KEZDES);
+    ['fut-ido', 'ok-stopper'].forEach(id => { document.getElementById(id).textContent = t; });
+  }
+  function stopperIndit(kezdMs) {
+    KEZDES = kezdMs;
+    if (!STOPPER) STOPPER = setInterval(stopperFrissit, 1000);
+    stopperFrissit();
+  }
+  function stopperAllj() {
+    if (STOPPER) clearInterval(STOPPER);
+    STOPPER = null; KEZDES = null; jelenFrissit();
+  }
+  function oraPerc(perc) {
+    const o = Math.floor(perc / 60), p = perc % 60;
+    return (o ? o + ' óra ' : '') + p + ' perc';
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { stopperFrissit(); ujraszinkron(); } });
+  window.addEventListener('pageshow', e => { if (e.persisted) ujraszinkron(); });
+  let FOLYAMATBAN = false;
+  /** Visszatéréskor (képernyő feloldása, app újranyitása) mindig a táblázatból tölti be az állapotot. */
+  function ujraszinkron() {
+    if (FOLYAMATBAN) return;
+    const fo = document.getElementById('v-fo'), tolt = document.getElementById('v-toltes');
+    if (!fo.classList.contains('hidden')) betolt(true);
+    else if (!tolt.classList.contains('hidden')) betolt();
+  }
+  function fuggoBeall(tipus) { try { localStorage.setItem('coffFuggo', JSON.stringify({ tipus: tipus, t: Date.now() })); } catch (e) {} }
+  function fuggoTorol() { try { localStorage.removeItem('coffFuggo'); } catch (e) {} }
+  function fuggoOlvas() { try { return JSON.parse(localStorage.getItem('coffFuggo') || 'null'); } catch (e) { return null; } }
+
+  function toltes(szoveg) { document.getElementById('toltes-szoveg').textContent = szoveg; mutat('v-toltes'); }
+
+  function betolt(csendes) {
+    if (!OBJ) { hiba('Hiányzó objektum', 'Olvasd be a kihelyezett QR-kódot a telefonod kamerájával.'); return; }
+    if (!csendes) toltes('Betöltés…');
+    google.script.run.withSuccessHandler(megjelenit).withFailureHandler(szerverHiba).indulas(OBJ, ESZKOZ, UJJ, FRISS);
+  }
+
+  function megjelenit(v) {
+ if (!v.hiba && ikonKell() && !window.IKON_MUTATVA) { window.IKON_MUTATVA = true; mutat('v-toltes'); ikonUtmutato(function () { megjelenit(v); }); return; }
+    if (v.hiba) { hiba(v.cim || 'Nem sikerült', v.hiba); return; }
+    if (!v.regisztralt) {
+      document.getElementById('reg-obj').textContent = v.obj.nev;
+      document.getElementById('pin').value = '';
+      document.getElementById('pin-hiba').textContent = '';
+      pinEll();
+      mutat('v-reg');
+      regHelyMutat(v);
+      return;
+    }
+    if (OBJ) utolsoHelyMent(OBJ);
+    ELL = v.fut ? (v.ell || null) : null;
+  document.getElementById('udv').textContent = 'Szia, ' + v.dolgozo + '!';
+    document.getElementById('nem-te').classList.toggle('hidden', !v.visszaallitva);
+    document.getElementById('datum').textContent = new Date().toLocaleDateString('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' });
+    document.getElementById('fo-obj').textContent = v.obj.nev;
+    HELYSZ = v.helyszinek || []; HELY_URL = v.alapUrl || '';
+    // Adminnak és területi vezetőnek: átlépés az admin felületre.
+    const al = document.getElementById('admin-link');
+    if (v.adminUrl) al.href = v.adminUrl;
+    al.classList.toggle('hidden', !v.adminUrl);
+    document.getElementById('hely-gomb').classList.toggle('hidden', !(HELYSZ.length && HELY_URL));
+    document.getElementById('utolso').textContent = v.utolso ? ('Ma utoljára: ' + v.utolso) : (v.fut ? ('Ma utoljára: Érkezés: ' + v.fut.ido) : 'Ma még nem jelentkeztél be.');
+    if (v.szerverMs) ELTOLAS = v.szerverMs - Date.now();
+    const fr = document.getElementById('fut-rogz');
+    fr.textContent = RogzUzenet;
+    fr.classList.toggle('hidden', !(RogzUzenet && v.fut));
+    RogzUzenet = '';
+    const fg = document.getElementById('fuggo-figy'), fu = FOLYAMATBAN ? null : fuggoOlvas();
+    const nemMent = fu && ((fu.tipus === 'Távozás' && v.fut) || (fu.tipus === 'Érkezés' && !v.fut));
+    if (nemMent && Date.now() - fu.t < 6 * 3600000) {
+      fg.textContent = '⚠️ A(z) ' + fu.tipus + ' NEM lett rögzítve, mert lezárult a képernyő vagy bezárult az app. Nyomd meg újra a(z) ' + fu.tipus.toUpperCase() + ' gombot, és várd meg a visszaigazolást!';
+      fg.classList.remove('hidden');
+    } else fg.classList.add('hidden');
+    if (fu) fuggoTorol();
+    const tr = document.getElementById('tav-rogz');
+    tr.textContent = TavUzenet;
+    tr.classList.toggle('hidden', !(TavUzenet && !v.fut));
+    TavUzenet = '';
+    if (v.fut) {
+      document.getElementById('fut-info').textContent = 'Érkezés: ' + v.fut.ido + ' · ' + v.fut.obj;
+      document.getElementById('fut-kartya').classList.remove('hidden');
+      document.getElementById('erk-gomb').classList.add('hidden');
+      document.getElementById('tav-gomb').classList.remove('hidden');
+      stopperIndit(v.fut.ms);
+    } else {
+      document.getElementById('fut-kartya').classList.add('hidden');
+      document.getElementById('erk-gomb').classList.remove('hidden');
+      document.getElementById('tav-gomb').classList.add('hidden');
+      stopperAllj();
+    }
+    mutat('v-fo');
+    helyElo();
+  }
+
+  /* ---- Helymeghatározás engedélye: az oldal megnyitásakor azonnal megkérdezi.
+     Ilyenkor a koordinátát nem küldi el és nem menti; a hely csak az Érkezés/Távozás gombnál rögzül. ---- */
+  let HELY_KERVE = false;
+  function helyUtmutato() {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua)) {
+      if (/CriOS/.test(ua)) return '1. Nyisd meg a telefon Beállítások appját.\n2. Adatvédelem és biztonság → Helymeghatározás: legyen bekapcsolva.\n3. Lejjebb koppints a Chrome-ra, és válaszd: „Az app használata közben”.\n4. Gyere vissza ide, és nyomd meg az Újratöltés gombot.';
+      return '1. Nyisd meg a telefon Beállítások appját.\n2. Adatvédelem és biztonság → Helymeghatározás: legyen bekapcsolva.\n3. Ugyanitt koppints a Safari-webhelyek sorra, és válaszd: „Az app használata közben”.\n4. Gyere vissza ide, nyomd meg az Újratöltés gombot, és a felugró kérdésnél válaszd az Engedélyezést.';
+    }
+    return '1. Húzd le a képernyő tetejét, és kapcsold be a Helyt (helymeghatározás).\n2. A Chrome-ban koppints a címsor bal szélén lévő ikonra → Engedélyek → Hely → Engedélyezés.\n3. Ha nem találod: Beállítások → Alkalmazások → Chrome → Engedélyek → Hely → „Engedélyezés az alkalmazás használata közben”.\n4. Gyere vissza ide, és nyomd meg az Újratöltés gombot.';
+  }
+  function helyTiltva() { hiba('Kapcsold be a helymeghatározást', helyUtmutato()); }
+  function helyMagyarazat(tovabb) {
+    if (document.getElementById('hely-magy')) return;
+    const h = document.createElement('div');
+    h.id = 'hely-magy';
+    h.style.cssText = 'position:fixed;inset:0;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999';
+    h.innerHTML = '<div style="background:#fff;border-radius:20px;padding:24px 22px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25);font-family:inherit">'
+      + '<div style="font-size:13px;font-weight:700;letter-spacing:.12em;color:#0F766E">COFF CLEANING APP</div>'
+      + '<div style="font-size:21px;font-weight:700;margin:8px 0 10px;color:#111827">A Coff Cleaning app a helyzetedet kéri</div>'
+      + '<div style="font-size:15px;line-height:1.5;color:#374151">Ezzel ellenőrizzük, hogy a helyszínen vagy, amikor megnyomod az <b>Érkezés</b> vagy a <b>Távozás</b> gombot.</div>'
+      + '<div style="font-size:15px;line-height:1.5;color:#374151;margin-top:10px">A következő ablakban nyomd meg az <b>Engedélyezés</b> gombot.</div>'
+      + '<button id="hely-magy-ok" style="margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:#0F766E;color:#fff;font-size:17px;font-weight:700;font-family:inherit">Rendben, tovább</button>'
+      + '</div>';
+    document.body.appendChild(h);
+    document.getElementById('hely-magy-ok').onclick = function () { h.remove(); tovabb(); };
+  }
+  function helyElo() {
+    if (HELY_KERVE || !navigator.geolocation) return;
+    HELY_KERVE = true;
+    const kerdezMost = () => navigator.geolocation.getCurrentPosition(
+      () => {},
+      err => { if (err.code === 1) helyTiltva(); },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+    const kerdez = () => helyMagyarazat(kerdezMost);
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(p => {
+        if (p.state === 'granted') return;
+        kerdez();
+      }).catch(kerdez);
+    } else {
+      kerdez();
+    }
+  }
+
+  /* PIN előtt: helyszín kiválasztása (mint az admin oldalon a név, utána jön a PIN). */
+  let REG_HELYEK = [];
+  function regPinMutat(be) {
+    ['reg-pin-resz', 'reg-info', 'mentes'].forEach(id => document.getElementById(id).classList.toggle('hidden', !be));
+    document.getElementById('reg-hely').classList.toggle('hidden', be || !REG_HELYEK.length);
+    document.getElementById('reg-vissza').classList.toggle('hidden', !REG_HELYEK.length);
+    document.getElementById('reg-cim').textContent = be ? 'Írd be a PIN-kódod' : 'Hol dolgozol most?';
+    if (!be) document.getElementById('reg-obj').textContent = 'Koppints a helyszínre, ahol most dolgozol.';
+    if (be) setTimeout(() => document.getElementById('pin').focus(), 50);
+  }
+  function regHelyMutat(v) {
+    // A telefon megjegyzi, hol dolgozott utoljára: az a helyszín jön elő, a listában pedig legelöl áll.
+    let utolso = '';
+    try { utolso = localStorage.getItem('coffUtolsoHely') || ''; } catch (e) {}
+    REG_HELYEK = (v.helyszinek || []).slice().sort((a, b) => (b.kod === utolso) - (a.kod === utolso) || (b.kod === OBJ) - (a.kod === OBJ));
+    const elozo = REG_HELYEK.filter(o => o.kod === utolso)[0];
+    const box = document.getElementById('reg-hely'); box.innerHTML = '';
+    REG_HELYEK.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'frissit';
+      b.style.cssText = 'width:100%;padding:15px 16px;font-size:17px;text-align:left';
+      b.textContent = '📍 ' + o.nev;
+      b.onclick = () => { OBJ = o.kod; utolsoHelyMent(o.kod); document.getElementById('reg-obj').textContent = o.nev; if (REG_KESZ) { betolt(); return; } regPinMutat(true); };
+      box.appendChild(b);
+    });
+    if (elozo) { OBJ = elozo.kod; document.getElementById('reg-obj').textContent = elozo.nev; regPinMutat(true); }
+    else if (REG_HELYEK.length && !OBJ) {
+      // Nincs megjegyzett helyszín: előbb a PIN, utána a dolgozó legutóbbi munkahelye töltődik be (a Vissza gombbal választhat mást).
+      regPinMutat(true);
+      document.getElementById('reg-obj').textContent = 'A PIN után a legutóbbi munkahelyed töltődik be.';
+    }
+    else regPinMutat(!REG_HELYEK.length);
+  }
+  let REG_KESZ = false;
+  function utolsoHelyMent(kod) { try { localStorage.setItem('coffUtolsoHely', kod); } catch (e) {} }
+  function pinEll() {
+    const p = document.getElementById('pin').value;
+    document.getElementById('mentes').disabled = !/^\d{4}$/.test(p);
+    if (/^\d{4}$/.test(p) && !KULDES) { document.getElementById('pin').blur(); mentes(); }
+  }
+  let KULDES = false;
+  document.getElementById('pin').addEventListener('input', pinEll);
+
+  function mentes() {
+    const pin = document.getElementById('pin').value;
+    if (!/^\d{4}$/.test(pin) || KULDES) return;
+    KULDES = true;
+    const gomb = document.getElementById('mentes');
+    gomb.disabled = true;
+    gomb.textContent = 'Ellenőrzés…';
+    google.script.run.withSuccessHandler(v => {
+      KULDES = false;
+      gomb.textContent = 'Tovább';
+      if (v.pinHiba) {
+        document.getElementById('pin-hiba').textContent = 'Hibás PIN-kód. Próbáld újra.';
+        document.getElementById('pin').value = '';
+        pinEll();
+        return;
+      }
+      if (v.hiba) { hiba(v.cim || 'Nem sikerült', v.hiba); return; }
+      FRISS = false;
+      REG_KESZ = true;
+      // Ha a telefon nem emlékszik a helyszínre, a dolgozó legutóbbi munkahelye töltődik be.
+      if (!OBJ && v.utolsoObj) OBJ = v.utolsoObj;
+      if (!OBJ) { regPinMutat(false); document.getElementById('reg-obj').textContent = 'Koppints a helyszínre, ahol most dolgozol.'; return; }
+      utolsoHelyMent(OBJ);
+      betolt();
+    }).withFailureHandler(e => { KULDES = false; gomb.textContent = 'Tovább'; szerverHiba(e); }).regisztralPin(ESZKOZ, pin, UJJ);
+  }
+
+  /** Gombnyomásra azonnal indul / megáll a stopper, a rögzítés a háttérben megy. */
+  function azonnaliStopper(tipus) {
+    const most = new Date(Date.now() + ELTOLAS);
+    const hhmm = String(most.getHours()).padStart(2, '0') + ':' + String(most.getMinutes()).padStart(2, '0');
+    const kartya = document.getElementById('fut-kartya'), fr = document.getElementById('fut-rogz');
+    document.getElementById('tav-rogz').classList.add('hidden');
+    document.getElementById('fuggo-figy').classList.add('hidden');
+    if (tipus === 'Érkezés') {
+      document.getElementById('fut-info').textContent = 'Érkezés: ' + hhmm + ' · ' + document.getElementById('fo-obj').textContent;
+      kartya.classList.remove('hidden');
+      stopperAllj();
+      stopperIndit(Date.now() + ELTOLAS);
+    }
+    // Távozásnál a stopper csak akkor áll meg, ha a szerver tényleg rögzítette (lásd eredmeny).
+    fr.textContent = '⏳ ' + tipus + ' rögzítése… ne zárd le a képernyőt';
+    fr.classList.remove('hidden');
+    document.querySelectorAll('#v-fo button.big, #v-fo button.out').forEach(b => { b.disabled = true; });
+  }
+  function gombokVissza() { document.querySelectorAll('#v-fo button.big, #v-fo button.out').forEach(b => { b.disabled = false; }); }
+
+  /** Gyors helymeghatározás: az első elég pontos (≤60 m) adatot azonnal használja, legkésőbb 4 mp után a legjobbat. */
+  function gyorsHely(ok, hibaFn) {
+    let legjobb = null, kesz = false, wid = null, t1 = null, t2 = null;
+    const lezar = () => { kesz = true; if (wid !== null) navigator.geolocation.clearWatch(wid); clearTimeout(t1); clearTimeout(t2); };
+    const vege = p => { if (kesz) return; lezar(); ok(p); };
+    const hiba = e => { if (kesz) return; if (legjobb) { vege(legjobb); return; } lezar(); hibaFn(e); };
+    wid = navigator.geolocation.watchPosition(p => {
+      if (!legjobb || p.coords.accuracy < legjobb.coords.accuracy) legjobb = p;
+      if (p.coords.accuracy <= 60) vege(p);
+    }, hiba, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+    t1 = setTimeout(() => { if (legjobb) vege(legjobb); }, 4000);
+    t2 = setTimeout(() => hiba({ code: 3 }), 15000);
+  }
+
+  function megerosit(tipus) {
+    if (FOLYAMATBAN || document.getElementById('megerosit-ablak')) return;
+    const erk = tipus === 'Érkezés';
+    const h = document.createElement('div');
+    h.id = 'megerosit-ablak';
+    h.style.cssText = 'position:fixed;inset:0;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999';
+    h.innerHTML = '<div style="background:#fff;border-radius:20px;padding:24px 22px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25);font-family:inherit">'
+      + '<div style="font-size:21px;font-weight:700;margin-bottom:10px;color:#111827">' + (erk ? 'Biztosan elindítod a munkaidőt?' : 'Biztosan leállítod a munkaidőt?') + '</div>'
+      + '<div style="font-size:15px;line-height:1.5;color:#374151">' + (erk ? 'Az Érkezés rögzítése után indul a stopper.' : 'A Távozás rögzítése után a stopper megáll.') + '</div>'
+      + '<button id="megerosit-igen" style="margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:' + (erk ? '#0F766E' : '#16211E') + ';color:#fff;font-size:17px;font-weight:700;font-family:inherit">' + (erk ? 'Igen, indítom' : 'Igen, leállítom') + '</button>'
+      + '<button id="megerosit-nem" style="margin-top:10px;width:100%;padding:14px;border:2px solid #D1D5DB;border-radius:14px;background:#fff;color:#374151;font-size:16px;font-weight:600;font-family:inherit">Mégse</button>'
+      + '</div>';
+    document.body.appendChild(h);
+    document.getElementById('megerosit-igen').onclick = function () { h.remove(); bejelentkezes(tipus); };
+    document.getElementById('megerosit-nem').onclick = function () { h.remove(); };
+  }
+  function bejelentkezes(tipus) {
+    if (!navigator.geolocation) { hiba('Nincs helymeghatározás', 'Ez a telefon nem támogatja a helymeghatározást.'); return; }
+    if (FOLYAMATBAN) return;
+    FOLYAMATBAN = true;
+    const nyomasMs = Date.now() + ELTOLAS;
+    fuggoBeall(tipus);
+    azonnaliStopper(tipus);
+    gyorsHely(p => {
+      google.script.run.withSuccessHandler(eredmeny).withFailureHandler(szerverHiba)
+        .rogzit(OBJ, ESZKOZ, tipus, p.coords.latitude, p.coords.longitude, p.coords.accuracy, nyomasMs);
+      window.UTOLSO_HELY = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, nyomasMs: nyomasMs };
+    }, err => {
+      FOLYAMATBAN = false; fuggoTorol(); gombokVissza();
+      if (err.code === 1) {
+        helyTiltva();
+      } else {
+        hiba('Nem sikerült a helymeghatározás', 'Kapcsold be a helymeghatározást (GPS), állj az ablakhoz vagy a bejárathoz, és próbáld újra.');
+      }
+    });
+  }
+
+  
+
+/* ---------- Helyszínváltás ---------- */
+let HELYSZ = [], HELY_URL = '';
+function helyValaszt() {
+  const fut = (typeof KEZDES !== 'undefined' && KEZDES !== null);
+  const h = document.createElement('div');
+  h.id = 'hely-ablak';
+  h.style.cssText = 'position:fixed;inset:0;background:rgba(17,24,39,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10000';
+  const d = document.createElement('div');
+  d.style.cssText = 'background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 28px;max-width:480px;width:100%;max-height:85vh;overflow:auto;font-family:inherit';
+  const cim = document.createElement('div');
+  cim.style.cssText = 'font-size:21px;font-weight:700;color:#111827;margin-bottom:6px';
+  cim.textContent = 'Válaszd ki, hol dolgozol';
+  d.appendChild(cim);
+  if (fut) {
+    const p = document.createElement('div');
+    p.style.cssText = 'font-size:16px;color:#9A3412;line-height:1.45;margin:8px 0 4px';
+    p.textContent = 'Most fut a munkaidőd. Előbb nyomd meg a TÁVOZÁS gombot, utána válthatsz helyszínt.';
+    d.appendChild(p);
+  } else {
+    const csop = function (felirat, lista) {
+      if (!lista.length) return;
+      const l = document.createElement('div');
+      l.style.cssText = 'font-size:13px;font-weight:700;letter-spacing:.1em;color:#0F766E;margin:14px 0 8px;text-transform:uppercase';
+      l.textContent = felirat;
+      d.appendChild(l);
+      lista.forEach(function (o) {
+        const a = document.createElement('a');
+        a.href = HELY_URL + '?o=' + encodeURIComponent(o.kod);
+        a.target = '_top';
+        a.style.cssText = 'display:block;padding:15px 16px;margin-bottom:8px;border:2px solid #D1D5DB;border-radius:14px;color:#111827;text-decoration:none;font-size:17px;font-weight:600';
+        a.textContent = '📍 ' + o.nev;
+        a.onclick = function () { utolsoHelyMent(o.kod); a.style.background = '#E6F3F1'; a.style.borderColor = '#0F766E'; };
+        d.appendChild(a);
+      });
+    };
+    csop('Ahol már dolgoztál', HELYSZ.filter(function (o) { return o.sajat; }));
+    csop(HELYSZ.some(function (o) { return o.sajat; }) ? 'Többi helyszín' : 'Helyszínek', HELYSZ.filter(function (o) { return !o.sajat; }));
+  }
+  const b = document.createElement('button');
+  b.style.cssText = 'margin-top:12px;width:100%;padding:14px;border:0;border-radius:14px;background:#0F766E;color:#fff;font-size:17px;font-weight:700;font-family:inherit';
+  b.textContent = 'Mégse';
+  b.onclick = function () { h.remove(); };
+  d.appendChild(b);
+  h.appendChild(d);
+  h.onclick = function (e) { if (e.target === h) h.remove(); };
+  document.body.appendChild(h);
+}
+
+/* ---------- Főképernyő-ikon útmutató (egyszer, nyíllal) ---------- */
+function ikonPlatform() {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) return /CriOS|FxiOS|EdgiOS/.test(ua) ? 'ios-mas' : 'ios';
+  if (/Android/.test(ua)) return 'android';
+  return '';
+}
+function ikonKell() {
+  if (!ikonPlatform()) return false;
+  try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return false; } catch (e) {}
+  try { if (window.navigator.standalone) return false; } catch (e) {}
+  try { if (window.top && window.top.navigator && window.top.navigator.standalone) return false; } catch (e) {}
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem('coffIkon') || 'null'); } catch (e) {}
+  return !(k && (k.kesz || k.ig > Date.now()));
+}
+function ikonMent(o) { try { localStorage.setItem('coffIkon', JSON.stringify(o)); } catch (e) {} }
+function ikonUtmutato(tovabb) {
+  const p = ikonPlatform();
+  if (!document.getElementById('ikon-stilus')) {
+    const st = document.createElement('style');
+    st.id = 'ikon-stilus';
+    st.textContent = '@keyframes ikonLe{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,14px)}}@keyframes ikonFel{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-14px)}}'
+      + '#ikon-ablak ol{margin:10px 0 0;padding-left:22px;font-size:16px;line-height:1.5;color:#374151}#ikon-ablak li{margin-bottom:8px}';
+    document.head.appendChild(st);
+  }
+  const lepesek = {
+    ios: ['Koppints lent a <b>Megosztás</b> gombra (négyzet felfelé mutató nyíllal). Ha nem látod, előbb a <b>•••</b> gombra.',
+      'Görgess le, és válaszd: <b>Hozzáadás a főképernyőhöz</b>.', 'Koppints a <b>Hozzáadás</b> gombra.',
+      'Zárd be a Safarit, és <b>mostantól a főképernyőn lévő Coff ikonról</b> nyisd meg.'],
+    'ios-mas': ['Koppints fent jobbra a <b>Megosztás</b> ikonra.', 'Válaszd: <b>Hozzáadás a főképernyőhöz</b>.', 'Koppints a <b>Hozzáadás</b> gombra.',
+      '<b>Mostantól a főképernyőn lévő Coff ikonról</b> nyisd meg.'],
+    android: ['Koppints fent jobbra a <b>⋮</b> (három pont) gombra.', 'Válaszd: <b>Hozzáadás a kezdőképernyőhöz</b> (vagy: <b>Telepítés</b>).',
+      'Koppints a <b>Hozzáadás</b> gombra.', 'Mostantól a kezdőképernyőn lévő ikonról nyisd meg.']
+  }[p];
+  const lent = p === 'ios';
+  const h = document.createElement('div');
+  h.id = 'ikon-ablak';
+  h.style.cssText = 'position:fixed;inset:0;background:rgba(17,24,39,.7);display:flex;align-items:' + (lent ? 'flex-start' : 'flex-end') + ';justify-content:center;padding:' + (lent ? '24px 16px 110px' : '110px 16px 24px') + ';z-index:10000;overflow:auto';
+  h.innerHTML = '<div style="background:#fff;border-radius:20px;padding:22px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3);font-family:inherit">'
+    + '<div style="font-size:13px;font-weight:700;letter-spacing:.12em;color:#0F766E">COFF CLEANING APP</div>'
+    + '<div style="font-size:21px;font-weight:700;margin:8px 0 4px;color:#111827">Tedd ki az appot a főképernyőre</div>'
+    + '<div style="font-size:15px;color:#4B5563;line-height:1.45">Így legközelebb nem kell a QR-kódot keresni, egy koppintással megnyílik.</div>'
+    + '<ol>' + lepesek.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ol>'
+    + '<button id="ikon-kesz" style="margin-top:8px;width:100%;padding:15px;border:0;border-radius:14px;background:#0F766E;color:#fff;font-size:17px;font-weight:700;font-family:inherit">Kész, kitettem</button>'
+    + '<button id="ikon-nem" style="margin-top:10px;width:100%;padding:13px;border:2px solid #D1D5DB;border-radius:14px;background:#fff;color:#374151;font-size:15px;font-weight:600;font-family:inherit">Most nem</button>'
+    + '</div>'
+    + (lent
+      ? '<div style="position:fixed;bottom:18px;left:50%;font-size:64px;line-height:1;color:#FBBF24;text-shadow:0 2px 8px rgba(0,0,0,.4);animation:ikonLe 1s infinite">⬇</div>'
+      : '<div style="position:fixed;top:12px;right:14px;font-size:64px;line-height:1;color:#FBBF24;text-shadow:0 2px 8px rgba(0,0,0,.4);animation:ikonFel 1s infinite">⬆</div>');
+  document.body.appendChild(h);
+  document.getElementById('ikon-nem').onclick = function () { ikonMent({ ig: Date.now() + 3 * 86400000 }); h.remove(); tovabb(); };
+  document.getElementById('ikon-kesz').onclick = function () {
+    ikonMent({ kesz: true });
+    if (p === 'android') { h.remove(); tovabb(); return; }
+    h.style.alignItems = 'center'; h.style.padding = '20px';
+    h.innerHTML = '<div style="background:#fff;border-radius:20px;padding:24px 20px;max-width:400px;width:100%;font-family:inherit;text-align:center">'
+      + '<div style="font-size:44px">📱</div>'
+      + '<div style="font-size:21px;font-weight:700;margin:8px 0;color:#111827">Most nyisd meg a főképernyőről</div>'
+      + '<div style="font-size:16px;color:#374151;line-height:1.5">Zárd be ezt az oldalt, és koppints a főképernyőn a <b>Coff</b> ikonra. Ott add meg a PIN-kódodat.</div>'
+      + '<button id="ikon-itt" style="margin-top:18px;width:100%;padding:13px;border:2px solid #D1D5DB;border-radius:14px;background:#fff;color:#374151;font-size:15px;font-weight:600;font-family:inherit">Mégis itt folytatom</button></div>';
+    document.getElementById('ikon-itt').onclick = function () { h.remove(); tovabb(); };
+  };
+}
+
+let ELL = null, JELEN_FOLYIK = false, JELEN_UZ = null;
+/** Jelenlét-ellenőrzés kártya: a műszak második felében egyszer meg kell nyomni a JELEN VAGYOK gombot. */
+function jelenFrissit() {
+  const k = document.getElementById('jelen-kartya');
+  if (!k) return;
+  if (!ELL || KEZDES === null) { k.classList.add('hidden'); return; }
+  const most = Date.now() + ELTOLAS, sz = document.getElementById('jelen-szoveg'), g = document.getElementById('jelen-gomb');
+  k.classList.remove('hidden');
+  if (ELL.kesz) {
+    k.style.borderColor = '#9FD4CC'; k.style.background = '#E6F3F1'; sz.style.color = '#0F766E';
+    sz.textContent = '✓ Jelenlét igazolva: ' + ELL.kesz; g.classList.add('hidden'); return;
+  }
+  k.style.borderColor = '#D97706'; k.style.background = '#FFF7ED'; sz.style.color = '#9A3412';
+  if (most < ELL.nyit) {
+    sz.textContent = 'A műszak utolsó 20 percében (' + new Date(ELL.nyit - ELTOLAS).toTimeString().slice(0, 5) + '–' + ELL.lejarS + ') itt meg kell erősítened, hogy a helyszínen vagy.';
+    g.classList.add('hidden'); return;
+  }
+  if (most <= ELL.lejar) {
+    const p = Math.ceil((ELL.lejar - most) / 60000);
+    sz.textContent = (JELEN_UZ && JELEN_UZ.ig > Date.now()) ? JELEN_UZ.t
+      : 'Nyomd meg ' + ELL.lejarS + '-ig (még ' + p + ' perc).';
+    g.classList.remove('hidden'); g.disabled = JELEN_FOLYIK; return;
+  }
+  sz.textContent = 'Nem erősítetted meg ' + ELL.lejarS + '-ig.';
+  g.classList.add('hidden');
+}
+function jelenNyom() {
+  if (JELEN_FOLYIK || !navigator.geolocation) return;
+  JELEN_FOLYIK = true;
+  const g = document.getElementById('jelen-gomb');
+  g.textContent = 'Ellenőrzés…'; g.disabled = true;
+  const vege = uz => { JELEN_FOLYIK = false; g.textContent = 'JELEN VAGYOK'; g.disabled = false; JELEN_UZ = uz ? { t: uz, ig: Date.now() + 30000 } : null; jelenFrissit(); };
+  gyorsHely(p => {
+    google.script.run.withSuccessHandler(v => {
+      if (v.cim === 'Lejárt a belépés') { vege(); hiba(v.cim, v.hiba); return; }
+      if (v.hiba) { vege('⚠ ' + v.hiba); return; }
+      if (!v.ok) {
+        const km = v.tav >= 1000 ? (v.tav / 1000).toFixed(1).replace('.', ',') + ' km' : v.tav + ' m';
+        vege('⚠ Nem vagy a helyszínen (' + km + '-re vagy tőle). Menj vissza, és nyomd meg újra ' + v.lejarS + '-ig.');
+        return;
+      }
+      ELL.kesz = v.ido; vege();
+    }).withFailureHandler(e => { vege('⚠ Nem sikerült, próbáld újra. (' + (e && e.message || e) + ')'); })
+      .jelenIgazol(ESZKOZ, p.coords.latitude, p.coords.longitude, p.coords.accuracy);
+  }, err => {
+    if (err.code === 1) { vege(); helyTiltva(); return; }
+    vege('⚠ Nem sikerült a helymeghatározás. Állj az ablakhoz vagy a bejárathoz, és próbáld újra.');
+  });
+}
+
+let RogzUzenet = '';
+  let TavUzenet = '';
+  function indokkalLeallit() {
+    const mezo = document.getElementById('indok-mezo');
+    const indok = mezo.value.replace(/\s+/g, ' ').trim();
+    if (indok.length < 3) { document.getElementById('indok-hiba').classList.remove('hidden'); mezo.focus(); return; }
+    const h = window.UTOLSO_HELY;
+    if (!h) { betolt(); return; }
+    if (FOLYAMATBAN) return;
+    FOLYAMATBAN = true;
+    const ig = document.getElementById('indok-gomb'); ig.disabled = true; ig.textContent = 'Rögzítés…';
+    google.script.run.withSuccessHandler(eredmeny).withFailureHandler(function (e) { ig.disabled = false; ig.textContent = 'Leállítom indokkal'; szerverHiba(e); })
+      .rogzit(OBJ, ESZKOZ, 'Távozás', h.lat, h.lng, h.acc, h.nyomasMs, indok);
+  }
+
+  function eredmeny(v) {
+    FOLYAMATBAN = false; fuggoTorol(); gombokVissza();
+    if (v.hiba) { hiba(v.cim || 'Nem sikerült', v.hiba); return; }
+    if (!v.ok) {
+      const km = v.tav >= 1000 ? (v.tav / 1000).toFixed(1).replace('.', ',') + ' km' : v.tav + ' m';
+      const tavMost = v.tipus === 'Távozás';
+      document.getElementById('fut-rogz').classList.add('hidden');
+      document.getElementById('tav-figy').classList.toggle('hidden', !tavMost);
+      document.getElementById('tav-cim').textContent = tavMost ? 'Leállítani csak a helyszínen lehet' : 'Nem vagy az objektum közelében';
+      if (!tavMost) { stopperAllj(); document.getElementById('fut-kartya').classList.add('hidden'); }
+      document.getElementById('indok-blokk').classList.toggle('hidden', !v.indokKell);
+      document.getElementById('indok-mezo').value = ''; document.getElementById('indok-hiba').classList.add('hidden');
+      const ig = document.getElementById('indok-gomb'); ig.disabled = false; ig.textContent = 'Leállítom indokkal';
+      document.getElementById('tav-szoveg').textContent =
+        'A telefonod szerint ' + km + '-re vagy a(z) ' + v.obj + ' objektumtól. ' + (tavMost ? 'A Távozást csak a helyszínen tudod rögzíteni.' : 'Bejelentkezni csak a helyszínen lehet.');
+      mutat('v-tav');
+      return;
+    }
+    const erkMost = v.tipus === 'Érkezés';
+    document.getElementById('erk-gomb').classList.toggle('hidden', erkMost);
+    document.getElementById('tav-gomb').classList.toggle('hidden', !erkMost);
+    if (v.tipus === 'Érkezés') {
+      if (v.szerverMs) ELTOLAS = v.szerverMs - Date.now();
+      const fr = document.getElementById('fut-rogz');
+      fr.textContent = '✓ Érkezés rögzítve: ' + v.ido + (v.info ? ' · ' + v.info : ''); fr.classList.remove('hidden');
+      document.getElementById('fut-info').textContent = 'Érkezés: ' + v.ido + ' · ' + v.obj;
+      document.getElementById('utolso').textContent = 'Ma utoljára: Érkezés: ' + v.ido;
+      document.getElementById('fut-kartya').classList.remove('hidden');
+      ELL = v.ell || null;
+ if (v.kezdMs) { stopperAllj(); stopperIndit(v.kezdMs); }
+      mutat('v-fo');
+      return;
+    }
+    if (v.tipus === 'Távozás') {
+      stopperAllj();
+      TavUzenet = '✓ Távozás rögzítve: ' + v.ido +
+        ((v.perc !== null && v.perc !== undefined) ? ' · Ledolgozott idő: ' + oraPerc(v.perc) : '');
+      const tr = document.getElementById('tav-rogz');
+      tr.textContent = TavUzenet; tr.classList.remove('hidden'); TavUzenet = '';
+      document.getElementById('fut-kartya').classList.add('hidden');
+      document.getElementById('fut-rogz').classList.add('hidden');
+      document.getElementById('utolso').textContent = 'Ma utoljára: Távozás: ' + v.ido;
+      mutat('v-fo');
+      return;
+    }
+    document.getElementById('ok-cim').textContent = v.tipus + ' rögzítve';
+    document.getElementById('ok-ido').textContent = v.ido;
+    document.getElementById('ok-info').textContent = v.dolgozo + ' · ' + v.obj + (v.tipus === 'Érkezés' ? ' · Jó munkát!' : ' · Köszönjük!');
+    if (v.szerverMs) ELTOLAS = v.szerverMs - Date.now();
+    if (v.kezdMs) {
+      document.getElementById('ok-stopper-blokk').classList.remove('hidden');
+      stopperIndit(v.kezdMs);
+    } else {
+      document.getElementById('ok-stopper-blokk').classList.add('hidden');
+      stopperAllj();
+      if (v.perc !== null && v.perc !== undefined) {
+        document.getElementById('ok-info').textContent += ' · Ledolgozott idő: ' + oraPerc(v.perc);
+      }
+    }
+    mutat('v-ok');
+  }
+
+/* ---------- Ledolgozott órák naptár ---------- */
+const NAPROV = ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'];
+const NAPNEV = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'];
+const HOROV = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+let NAPTAR_GYORS = 'ho';
+function isoNap(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function isoBol(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function plusNap(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function gyorsTartomany(g) {
+  const most = new Date(), t = new Date(most.getFullYear(), most.getMonth(), most.getDate());
+  if (g === 'het' || g === 'elozoHet') {
+    let k = plusNap(t, -((t.getDay() - 3 + 7) % 7));
+    if (g === 'elozoHet') k = plusNap(k, -7);
+    return [k, plusNap(k, 6)];
+  }
+  if (g === 'ho') return [new Date(t.getFullYear(), t.getMonth(), 1), new Date(t.getFullYear(), t.getMonth() + 1, 0)];
+  return [new Date(t.getFullYear(), t.getMonth() - 1, 1), new Date(t.getFullYear(), t.getMonth(), 0)];
+}
+function naptarNyit() { mutat('v-naptar'); window.scrollTo(0, 0); naptarGyors(NAPTAR_GYORS || 'ho'); }
+function naptarBezar() { mutat('v-fo'); window.scrollTo(0, 0); betolt(true); }
+function naptarGyors(g) {
+  NAPTAR_GYORS = g;
+  const t = gyorsTartomany(g);
+  document.getElementById('nap-tol').value = isoNap(t[0]);
+  document.getElementById('nap-ig').value = isoNap(t[1]);
+  naptarTolt();
+}
+function naptarKezi() { NAPTAR_GYORS = ''; naptarTolt(); }
+function naptarTolt() {
+  document.querySelectorAll('#v-naptar .chip').forEach(c => c.classList.toggle('sel', c.dataset.g === NAPTAR_GYORS));
+  const tol = document.getElementById('nap-tol').value, ig = document.getElementById('nap-ig').value;
+  if (!isoBol(tol) || !isoBol(ig)) return;
+  const racs = document.getElementById('nap-racs'), ossz = document.getElementById('nap-ossz');
+  racs.innerHTML = '';
+  ossz.textContent = 'Betöltés…';
+  document.getElementById('nap-reszlet').classList.add('hidden');
+  const kert = tol + '|' + ig;
+  window.NAPTAR_KERES = kert;
+  google.script.run.withSuccessHandler(v => { if (window.NAPTAR_KERES === kert) naptarRajzol(v); })
+    .withFailureHandler(e => { ossz.textContent = 'Nem sikerült betölteni. Ellenőrizd a netet. (' + (e && e.message || e) + ')'; })
+    .sajatOrak(ESZKOZ, tol, ig);
+}
+function hm(perc) { return Math.floor(perc / 60) + ':' + String(perc % 60).padStart(2, '0'); }
+/* ---------- Naptár: ujjal végighúzható kijelölés ---------- */
+let NAPTAR_V = null;
+function tartomanyKiir(a, b) {
+  const v = NAPTAR_V;
+  if (!v) return;
+  const r = document.getElementById('nap-reszlet');
+  r.innerHTML = '';
+  const A = isoBol(a), B = isoBol(b);
+  if (a === b) {
+    const n = v.napok[a];
+    r.textContent = HOROV[A.getMonth()] + ' ' + A.getDate() + '., ' + NAPNEV[A.getDay()] + ': ' + (n
+      ? oraPerc(n.perc) + ' · ' + n.obj.join(', ') + ' · ' + n.db + ' műszak' + (n.fut ? ' · most is dolgozol' + (n.futMs ? ' (' + new Date(n.futMs).toTimeString().slice(0, 5) + ' óta)' : '') : '') + (n.jel ? ' · ' + n.jel + ' hiányos (nincs érkezés vagy távozás)' : '')
+      : 'nem dolgoztál');
+  } else {
+    let perc = 0, napDb = 0, muszak = 0;
+    const obj = [];
+    for (let d = A; d <= B; d = plusNap(d, 1)) {
+      const n = v.napok[isoNap(d)];
+      if (!n) continue;
+      perc += n.perc; muszak += n.db;
+      if (n.perc) napDb++;
+      n.obj.forEach(o => { if (obj.indexOf(o) < 0) obj.push(o); });
+    }
+    const f = document.createElement('div');
+    f.style.cssText = 'font-size:20px;font-weight:700;color:#0F766E';
+    f.textContent = 'Kijelölve: ' + oraPerc(perc);
+    const m = document.createElement('div');
+    m.style.cssText = 'font-size:14px;color:#4B5563;margin-top:2px';
+    m.textContent = HOROV[A.getMonth()] + ' ' + A.getDate() + '. (' + NAPNEV[A.getDay()] + ') – ' + HOROV[B.getMonth()] + ' ' + B.getDate() + '. (' + NAPNEV[B.getDay()] + ') · ' + napDb + ' munkanap · ' + muszak + ' műszak' + (obj.length ? ' · ' + obj.join(', ') : '');
+    r.appendChild(f);
+    r.appendChild(m);
+  }
+  r.classList.remove('hidden');
+}
+(function () {
+  const racs = document.getElementById('nap-racs');
+  let kezd = null, veg = null, kijelol = false, idozito = null, x0 = 0, y0 = 0, elsoCella = null;
+  const cellaXY = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.nap[data-nap]') : null; };
+  const jelol = () => {
+    const a = kezd < veg ? kezd : veg, b = kezd < veg ? veg : kezd;
+    racs.querySelectorAll('.nap[data-nap]').forEach(c => { c.classList.toggle('hsel', c.dataset.nap >= a && c.dataset.nap <= b); });
+    return [a, b];
+  };
+  const indit = c => { kijelol = true; kezd = veg = c.dataset.nap; jelol(); try { if (navigator.vibrate) navigator.vibrate(15); } catch (x) {} };
+  const lezar = () => { kijelol = false; const t = jelol(); tartomanyKiir(t[0], t[1]); };
+  const torolIdozito = () => { if (idozito) { clearTimeout(idozito); idozito = null; } };
+
+  /* Érintőképernyő: normál húzás = görgetés; ujjat egy napon tartva (kb. 0,25 mp) indul a kijelölés. */
+  racs.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { torolIdozito(); return; }
+    const t = e.touches[0];
+    x0 = t.clientX; y0 = t.clientY;
+    elsoCella = cellaXY(x0, y0);
+    kijelol = false;
+    torolIdozito();
+    if (elsoCella) idozito = setTimeout(() => { idozito = null; indit(elsoCella); }, 250);
+  }, { passive: true });
+  racs.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    if (kijelol) {
+      e.preventDefault();
+      const c = cellaXY(t.clientX, t.clientY);
+      if (c && c.dataset.nap !== veg) { veg = c.dataset.nap; jelol(); }
+      return;
+    }
+    if (idozito && (Math.abs(t.clientX - x0) > 8 || Math.abs(t.clientY - y0) > 8)) torolIdozito();
+  }, { passive: false });
+  racs.addEventListener('touchend', e => {
+    if (kijelol) { e.preventDefault(); lezar(); return; }
+    if (idozito) {
+      torolIdozito();
+      if (elsoCella) { kezd = veg = elsoCella.dataset.nap; lezar(); }
+      e.preventDefault();
+    }
+  });
+  racs.addEventListener('touchcancel', () => { torolIdozito(); if (kijelol) lezar(); });
+  racs.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* Egér (számítógép): lenyomva húzás. */
+  racs.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    const c = cellaXY(e.clientX, e.clientY);
+    if (!c) return;
+    indit(c);
+    e.preventDefault();
+  });
+  racs.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !kijelol) return;
+    const c = cellaXY(e.clientX, e.clientY);
+    if (c && c.dataset.nap !== veg) { veg = c.dataset.nap; jelol(); }
+  });
+  window.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && kijelol) lezar(); });
+})();
+
+let NAP_ORAK = [], NAP_ELTOLAS = 0;
+function napOraTik() {
+  const most = Date.now() + NAP_ELTOLAS;
+  NAP_ORAK.forEach(([o, ms]) => {
+    const mp = Math.max(0, Math.floor((most - ms) / 1000));
+    o.textContent = Math.floor(mp / 3600) + ':' + String(Math.floor(mp / 60) % 60).padStart(2, '0') + ':' + String(mp % 60).padStart(2, '0');
+  });
+}
+setInterval(napOraTik, 1000);
+
+function naptarRajzol(v) {
+  const racs = document.getElementById('nap-racs'), ossz = document.getElementById('nap-ossz');
+  if (v.hiba) { ossz.textContent = v.hiba; return; }
+  NAPTAR_V = v;
+  NAP_ORAK = [];
+  NAP_ELTOLAS = (v.szerverMs || Date.now()) - Date.now();
+  document.getElementById('nap-nev').textContent = v.nev;
+  document.getElementById('nap-tol').value = v.tol;
+  document.getElementById('nap-ig').value = v.ig;
+  const k = isoBol(v.tol), vg = isoBol(v.ig), ma = isoNap(new Date());
+  racs.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const f = document.createElement('div');
+    f.className = 'fej';
+    f.textContent = NAPROV[(k.getDay() + i) % 7];
+    racs.appendChild(f);
+  }
+  let napDb = 0;
+  for (let d = k; d <= vg; d = plusNap(d, 1)) {
+    const kulcs = isoNap(d), n = v.napok[kulcs], dd = d;
+    const c = document.createElement('div');
+    c.className = 'nap' + (n && n.perc ? ' van' : '') + (n && n.jel ? ' jel' : '') + (kulcs === ma ? ' ma' : '');
+    const sz = document.createElement('span');
+    sz.className = 'sz';
+    sz.textContent = (d.getTime() === k.getTime() || d.getDate() === 1) ? HOROV[d.getMonth()] + ' ' + d.getDate() : String(d.getDate());
+    const o = document.createElement('span');
+    o.className = 'o';
+    o.textContent = n && n.perc ? hm(n.perc) : (n && n.fut ? '▶' : '–');
+    if (n && n.fut && n.futMs) { o.classList.add('elo'); c.classList.add('fut'); NAP_ORAK.push([o, n.futMs]); }
+    c.appendChild(sz);
+    c.appendChild(o);
+    if (n && n.perc) napDb++;
+    c.dataset.nap = kulcs;
+    racs.appendChild(c);
+  }
+  napOraTik();
+  ossz.innerHTML = '';
+  const b = document.createElement('div');
+  b.style.cssText = 'font-size:22px;font-weight:700';
+  b.textContent = 'Összesen: ' + oraPerc(v.ossz);
+  const m = document.createElement('div');
+  m.className = 'muted';
+  m.style.fontSize = '14px';
+  m.textContent = HOROV[k.getMonth()] + ' ' + k.getDate() + '. – ' + HOROV[vg.getMonth()] + ' ' + vg.getDate() + '. · ' + napDb + ' munkanap' + (v.csonkitva ? ' · egyszerre legfeljebb 3 hónap látszik' : '');
+  ossz.appendChild(b);
+  ossz.appendChild(m);
+}
+document.getElementById('nap-tol').addEventListener('change', naptarKezi);
+document.getElementById('nap-ig').addEventListener('change', naptarKezi);
+
+  betolt();
+</script>
+</body>
+</html>
