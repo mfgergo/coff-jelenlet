@@ -25,7 +25,17 @@ innen folytatjuk Code módban.
    (server_js → `.gs`, html → `.html`, json → `.json`), és nézd meg a `git diff`-et. Ha változott, commitold „Élő verzió szinkron” üzenettel.
 2. Olvasd el a `HANDOFF.md`-t: ott van, hol tartunk, és mi a következő lépés.
 
-## Élesítés (kézi, a felhasználó végzi)
+## Élesítés
+**Automatikusan (bevált 2026-11-26):** Apps Script API-val (a coffapp fióknál az API be van kapcsolva).
+`clasp login` (localhost redirect; a felhasználó a coffapp fiókkal engedélyez és visszamásolja a
+`http://localhost:PORT/?code=...` címet, amit `curl`-lel kell a clasp helyi szerverének átadni).
+FONTOS: a clasp 2.4.2 `push`/`deploy` elnyelheti a 403-as hibát → inkább közvetlen REST hívások:
+`PUT /v1/projects/{id}/content` (csak a módosított fájlokat cserélve, utána visszaolvasva ellenőrizni),
+`POST /versions`, majd `PUT /deployments/AKfycbx0wl-Op-VhurINlK5Eb8qJJ9a0DXoZ2GRDntn1ylByaNLTE7YohqgMV4mtwD1mqho`
+a meglévő deploymentConfig-ot megtartva, csak a versionNumber-t cserélve. Előtte ellenőrizd, hogy a token
+a mfg.coffapp@gmail.com fiókhoz tartozik (executeAs USER_DEPLOYING!). Végén a tokent vond vissza és töröld a `~/.clasprc.json`-t.
+
+**Kézzel (a felhasználó):**
 A módosított fájlokat a felhasználó másolja be az Apps Script szerkesztőbe, majd:
 **Telepítés → Bevezetések kezelése → szerkesztés (ceruza) → Verzió: Új verzió → Telepítés.**
 A webapp URL és a QR-kódok ilyenkor nem változnak. Mindig mondd meg pontosan, melyik fájlt kell bemásolni.

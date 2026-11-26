@@ -41,5 +41,5 @@ _Utoljára frissítve: 2026-11-26_
   pont az utolsó 20 percben megnyitja az appot. Ezt senki nem tudja / nem teszi meg.
 - **Döntés (2026-11-26): a vezetői felületen jelenjen meg** (nem e-mail). Megcsinálva: „Jelenlét-igazolás”
   kártya a Vezeto.html-ben (állapotok: most / később / igazolta / lejárt), a `vezetoAdat` `jelen` mezője.
-  **Élesítésre vár** – Kód.gs és Vezeto.html bemásolása + Új verzió.
+  **Élesítve 2026-11-26: 106-os verzió** (a 105-ös véletlenül a régi kóddal készült, tartalma = 104).
 - Nyitott: a már levont 7 × 30 perc visszaírása?
