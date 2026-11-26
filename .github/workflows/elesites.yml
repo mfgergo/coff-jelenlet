@@ -1,0 +1,33 @@
+name: Élesítés az Apps Scriptbe
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**']
+  workflow_dispatch:
+
+concurrency:
+  group: elesites
+  cancel-in-progress: false
+
+jobs:
+  elesites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Előző változat kicsomagolása (biztonsági ellenőrzéshez)
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: |
+          mkdir -p "$RUNNER_TEMP/elozo"
+          git fetch --depth=1 origin "${{ github.event.before }}" || true
+          git archive "${{ github.event.before }}" src | tar -x -C "$RUNNER_TEMP/elozo" || true
+          echo "ELOZO_SRC=$RUNNER_TEMP/elozo/src" >> "$GITHUB_ENV"
+
+      - name: Élesítés
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          LEIRAS: ${{ github.event.head_commit.message }}
+        run: python3 scripts/elesites.py
