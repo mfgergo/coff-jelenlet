@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Első használat – név kiválasztása</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F5; font-family: Inter, system-ui, sans-serif; color: #16211E; display: flex; flex-direction: column; gap: 18px; padding: 48px 24px 28px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #0F766E">COFF CLEANING</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.06em">Első használat</span>
+<span style="font-size: 26px; font-weight: 700">Válaszd ki a neved</span>
+<span style="font-size: 15px; color: #4B5563; line-height: 1.45">[Objektum neve]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{names}}" as="n" hint-placeholder-count="5">
+<sc-if value="{{n.selected}}" hint-placeholder-val="{{false}}">
+<button type="button" style="height: 56px; border: 2px solid #0F766E; background: #E6F3F1; border-radius: 14px; font-family: inherit; font-size: 17px; font-weight: 600; color: #16211E; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; width: 100%">{{n.label}}
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{n.unselected}}" hint-placeholder-val="{{true}}">
+<button type="button" style="height: 56px; border: 1px solid #D5D9D4; background: #FFFFFF; border-radius: 14px; font-family: inherit; font-size: 17px; font-weight: 500; color: #16211E; display: flex; align-items: center; padding: 0 18px; width: 100%">{{n.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6E2; border-radius: 14px; padding: 14px 16px; font-size: 14px; color: #374151; line-height: 1.5">Ezt csak egyszer kell megadni. A telefonod megjegyzi, és csak a vezető tudja módosítani.</div>
+<div style="flex-grow: 1"></div>
+<span style="font-size: 13px; color: #4B5563; line-height: 1.5; text-align: center">Mentés után a telefon engedélyt kér a helymeghatározáshoz – nyomd meg az „Engedélyezés” gombot.</span>
+<button type="button" style="height: 64px; border: none; border-radius: 18px; background: #0F766E; color: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 700; cursor: pointer">Mentés</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+var labels = ['Takarító 1', 'Takarító 2', 'Takarító 3', 'Takarító 4', 'Takarító 5'];
+return { names: labels.map(function (l, i) { return { label: l, selected: i === 1, unselected: i !== 1 }; }) };
+}
+}
+</script>
+</body>
+</html>

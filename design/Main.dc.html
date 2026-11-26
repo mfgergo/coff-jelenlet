@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Érkezés és távozás</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F5; font-family: Inter, system-ui, sans-serif; color: #16211E; display: flex; flex-direction: column; gap: 20px; padding: 48px 24px 28px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #0F766E">COFF CLEANING</span>
+<span style="font-size: 13px; color: #4B5563">Jelenlét</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 26px; font-weight: 700">Szia, [Dolgozó neve]!</span>
+<span style="font-size: 15px; color: #4B5563">Hétfő, november 16.</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E6E2; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.06em">Objektum</span>
+<span style="font-size: 18px; font-weight: 600">[Objektum neve]</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; background: #E7F5EE; color: #14532D; border-radius: 999px; padding: 8px 12px; align-self: flex-start; font-size: 14px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+A helyszínen vagy · 40 m
+</div>
+<span style="font-size: 14px; color: #4B5563">Ma még nem jelentkeztél be.</span>
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" style="height: 128px; border: none; border-radius: 22px; background: #0F766E; color: #FFFFFF; font-family: inherit; font-size: 30px; font-weight: 800; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg>
+ÉRKEZÉS
+</button>
+<button type="button" style="height: 88px; border: 2px solid #16211E; border-radius: 22px; background: #FFFFFF; color: #16211E; font-family: inherit; font-size: 22px; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+TÁVOZÁS
+</button>
+<span style="font-size: 13px; color: #4B5563; text-align: center">Nem te vagy? Szólj a területi vezetőnek.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

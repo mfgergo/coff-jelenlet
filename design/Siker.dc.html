@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Érkezés rögzítve</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0F766E; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 48px 24px 28px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; align-self: flex-start">COFF CLEANING</span>
+<div style="flex-grow: 1"></div>
+<div style="width: 132px; height: 132px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+</div>
+<span style="font-size: 30px; font-weight: 800; text-align: center">Érkezés rögzítve</span>
+<span style="font-size: 64px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">05:52</span>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 16px; color: #E6F3F1">
+<span>[Dolgozó neve]</span>
+<span>[Objektum neve]</span>
+</div>
+<div style="flex-grow: 1"></div>
+<span style="font-size: 17px; font-weight: 600">Jó munkát!</span>
+<button type="button" style="height: 60px; width: 100%; border: 2px solid #FFFFFF; border-radius: 18px; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Kész</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

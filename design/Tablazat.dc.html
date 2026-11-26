@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Vezetői nézet – Google Táblázat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+</style>
+</helmet>
+<div style="width: 1200px; height: 680px; box-sizing: border-box; background: #F6F7F5; font-family: Inter, system-ui, sans-serif; color: #16211E; display: flex; flex-direction: column; gap: 18px; padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #0F766E">COFF CLEANING · JELENLÉT</span>
+<span style="font-size: 26px; font-weight: 700">Bejelentkezések – november</span>
+</div>
+<div style="display: flex; gap: 8px">
+<span style="padding: 10px 16px; border-radius: 10px; background: #16211E; color: #FFFFFF; font-size: 14px; font-weight: 600">Bejelentkezések</span>
+<span style="padding: 10px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #D5D9D4; font-size: 14px; font-weight: 600">Havi összesítő</span>
+<span style="padding: 10px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #D5D9D4; font-size: 14px; font-weight: 600">Dolgozók</span>
+<span style="padding: 10px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #D5D9D4; font-size: 14px; font-weight: 600">Objektumok</span>
+</div>
+</div>
+<div style="display: flex; gap: 18px; flex-grow: 1; min-height: 0">
+<div style="flex: 1 1 0; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6E2; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 70px 110px 130px 80px 80px 100px 90px minmax(0, 1fr); padding: 12px 18px; background: #EEF1ED; font-size: 12px; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.04em">
+<span>Dátum</span><span>Dolgozó</span><span>Objektum</span><span>Érkezés</span><span>Távozás</span><span>Ledolgozott</span><span>Távolság</span><span>Jelzés</span>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 70px 110px 130px 80px 80px 100px 90px minmax(0, 1fr); padding: 14px 18px; border-top: 1px solid #EEF1ED; font-size: 14px; align-items: center">
+<span style="color: #4B5563">{{r.d}}</span><span style="font-weight: 600">{{r.w}}</span><span>{{r.o}}</span><span>{{r.in}}</span><span>{{r.out}}</span><span style="font-weight: 600">{{r.h}}</span><span style="color: #4B5563">{{r.m}}</span>
+<span>
+<sc-if value="{{r.flag}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; background: #FDEBD3; color: #9A3412; font-size: 12px; font-weight: 700">{{r.flagText}}</span></sc-if>
+</span>
+</div>
+</sc-for>
+</div>
+<div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E3E6E2; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700">Havi órák dolgozónként</span>
+<sc-for list="{{sums}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{s.w}}</span><span style="font-weight: 700">{{s.h}}</span></div>
+</sc-for>
+<button type="button" style="margin-top: 6px; height: 44px; border: none; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700">Exportálás Excelbe</button>
+</div>
+<div style="background: #FFF7ED; border: 1px solid #FBD9B0; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 700; color: #9A3412">2 megjelölt tétel</span>
+<span style="font-size: 13px; color: #374151; line-height: 1.5">Hiányzó távozás vagy a beosztástól eltérő érkezés. Ellenőrizd, és javítsd kézzel.</span>
+</div>
+<span style="font-size: 12px; color: #4B5563">Mintaadatok, csak illusztráció.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":680}}'>
+class Component extends DCLogic {
+renderVals() {
+var rows = [
+{ d: '11.16.', w: 'Takarító 1', o: '[Objektum A]', in: '05:52', out: '14:40', h: '8:48', m: '40 m', flagText: '' },
+{ d: '11.16.', w: 'Takarító 2', o: '[Objektum A]', in: '05:55', out: '14:38', h: '8:43', m: '25 m', flagText: '' },
+{ d: '11.16.', w: 'Takarító 3', o: '[Objektum B]', in: '17:58', out: '22:05', h: '4:07', m: '60 m', flagText: '' },
+{ d: '11.15.', w: 'Takarító 1', o: '[Objektum A]', in: '05:49', out: '—', h: '—', m: '35 m', flagText: 'Hiányzó távozás' },
+{ d: '11.15.', w: 'Takarító 4', o: '[Objektum B]', in: '18:21', out: '22:00', h: '3:39', m: '110 m', flagText: 'Késés (beosztás 18:00)' },
+{ d: '11.14.', w: 'Takarító 2', o: '[Objektum A]', in: '05:58', out: '14:41', h: '8:43', m: '30 m', flagText: '' }
+].map(function (r) { r.flag = r.flagText !== ''; return r; });
+var sums = [
+{ w: 'Takarító 1', h: '132:24' },
+{ w: 'Takarító 2', h: '128:51' },
+{ w: 'Takarító 3', h: '61:45' },
+{ w: 'Takarító 4', h: '58:30' }
+];
+return { rows: rows, sums: sums };
+}
+}
+</script>
+</body>
+</html>
