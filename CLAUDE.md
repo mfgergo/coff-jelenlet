@@ -25,20 +25,22 @@ innen folytatjuk Code módban.
    (server_js → `.gs`, html → `.html`, json → `.json`), és nézd meg a `git diff`-et. Ha változott, commitold „Élő verzió szinkron” üzenettel.
 2. Olvasd el a `HANDOFF.md`-t: ott van, hol tartunk, és mi a következő lépés.
 
-## Élesítés
-**Automatikusan (bevált 2026-11-26):** Apps Script API-val (a coffapp fióknál az API be van kapcsolva).
-`clasp login` (localhost redirect; a felhasználó a coffapp fiókkal engedélyez és visszamásolja a
-`http://localhost:PORT/?code=...` címet, amit `curl`-lel kell a clasp helyi szerverének átadni).
-FONTOS: a clasp 2.4.2 `push`/`deploy` elnyelheti a 403-as hibát → inkább közvetlen REST hívások:
-`PUT /v1/projects/{id}/content` (csak a módosított fájlokat cserélve, utána visszaolvasva ellenőrizni),
-`POST /versions`, majd `PUT /deployments/AKfycbx0wl-Op-VhurINlK5Eb8qJJ9a0DXoZ2GRDntn1ylByaNLTE7YohqgMV4mtwD1mqho`
-a meglévő deploymentConfig-ot megtartva, csak a versionNumber-t cserélve. Előtte ellenőrizd, hogy a token
-a mfg.coffapp@gmail.com fiókhoz tartozik (executeAs USER_DEPLOYING!). Végén a tokent vond vissza és töröld a `~/.clasprc.json`-t.
+## Élesítés – AUTOMATIKUS
+**Elég commitolni és pusholni a `main` ágra.** Ha a `src/` mappa változik, a GitHub Action
+(`.github/workflows/elesites.yml` → `scripts/elesites.py`) 1–2 percen belül:
+feltölti a kódot az Apps Scriptbe, visszaolvasva ellenőrzi, új verziót készít, és az éles telepítést
+(`AKfycbx0wl-…`) átállítja rá. A verzió leírása a commit üzenet első sora (max. 100 karakter).
+- A coffapp bejelentkezés a repó `CLASPRC_JSON` titkában van (2026-11-26 óta). Lejárt/visszavont
+  bejelentkezésnél az Action hibával áll meg → új `clasp login` kell, és a titkot frissíteni.
+- Biztonsági fék: ha az élő kódot közben az Apps Script szerkesztőben módosították, az Action megáll
+  és nem ír felül. Ilyenkor előbb szinkronizáld az élő kódot a repóba (lásd „Munkamenet eleje”).
+- Az eredmény ellenőrzése: a GitHub CLI token itt nem működik, ezért a felhasználótól kérdezd, vagy
+  a Drive connectorral nézd meg, hogy az élő kód frissült-e.
+- A felhasználónak MINDIG mondd meg, hogy élesbe került-e a módosítás. Kockázatos változtatásnál
+  (pl. adatírás, levonás, triggerek) kérdezz rá push előtt, mert a push = élesítés.
 
-**Kézzel (a felhasználó):**
-A módosított fájlokat a felhasználó másolja be az Apps Script szerkesztőbe, majd:
-**Telepítés → Bevezetések kezelése → szerkesztés (ceruza) → Verzió: Új verzió → Telepítés.**
-A webapp URL és a QR-kódok ilyenkor nem változnak. Mindig mondd meg pontosan, melyik fájlt kell bemásolni.
+**Kézi tartalék:** a felhasználó bemásolja a fájlokat az Apps Script szerkesztőbe, majd
+**Telepítés → Bevezetések kezelése → ceruza → Verzió: Új verzió → Telepítés.**
 
 ## Szabályok
 - A `beallitas` függvényt soha ne futtasd vagy futtattasd kézzel: újraépíti a triggereket.
