@@ -664,7 +664,7 @@ function ikonUtmutato(tovabb) {
 }
 
 let ELL = null, JELEN_FOLYIK = false, JELEN_UZ = null;
-/** Jelenlét-ellenőrzés kártya: a műszak második felében egyszer meg kell nyomni a JELEN VAGYOK gombot. */
+/** Jelenlét-ellenőrzés kártya: a műszak utolsó 20 percében egyszer meg kell nyomni a JELEN VAGYOK gombot. */
 function jelenFrissit() {
   const k = document.getElementById('jelen-kartya');
   if (!k) return;
