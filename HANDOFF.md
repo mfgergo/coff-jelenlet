@@ -11,7 +11,7 @@ _Utoljára frissítve: 2026-11-26_
 - Vezetői felület (`Vezeto.html`) területi jogosultsággal, vezetői link és token
 - Műszakrend lap, késés jelölése (5 perc)
 - Automatikus leállítás: a műszak végén, vagy műszakrend nélkül 8 óra után (`AUTO_LEALLITAS_ORA = 8`).
-  A dokumentációban 6 óra szerepelt nyitott pontként, a kódban 8.
+  **Döntés (2026-11-26): marad a 8 óra.** (A régi dokumentációban szereplő 6 óra elvetve.)
 - „Jelen vagyok” igazolás, ennek hiányában −30 perc (`Jelenlét-ellenőrzés` lap)
 - Elszámolás területenként (heti / kétheti / havi), Kifizetések lap órabérrel, bérköltség-szorzó
 - Dolgozók saját órái (`sajatOrak`)
@@ -23,8 +23,21 @@ _Utoljára frissítve: 2026-11-26_
 - [ ] **Területek lap:** csak a Westendnek van vezetője.
 - [ ] Napi bérköltség objektumonként (eredeti ötlet; az órabér oszlop már megvan)
 - [ ] Éles csalási próba a takarítókkal
-- [ ] Döntés: 8 vagy 6 óra legyen az automatikus leállítás műszakrend nélkül?
 - [ ] A dokumentáció (`README.md`) frissítése a valós kód alapján
 
-## Amin a chatben utoljára dolgoztunk
-_(Ide írd be, ha emlékszel, vagy másold be a chat utolsó üzeneteit, és Claude kiegészíti.)_
+## Amin a chatben utoljára dolgoztunk (a kódból kikövetkeztetve)
+**„Jelen vagyok” jelenlét-ellenőrzés** – bevezetve 2026-11-21 11:20-kor (`JELEN_KEZDET_MS`).
+- Érkezés után a műszak **utolsó 20 percében** megjelenik a JELEN VAGYOK gomb (GPS-ellenőrzéssel).
+  Ha nem nyomja meg, és a műszak a végéig fut (automatikus leállítás), **−30 perc** levonás.
+- Az utolsó módosítás: a gomb korábban **véletlen időpontban** nyílt a műszak második felében,
+  ezt átírtuk fix „utolsó 20 perc”-re. Maradványok a kódban: a `jelenVeletlen_` függvény és a
+  `legkorabb` változó már nincs használva, a `jelenAblak_` doc-kommentje és az `Index.html` 667. sori
+  kommentje még a régi működést írja.
+
+### ⚠️ Probléma a jelenlét-ellenőrzéssel (2026-11-26-i adatok)
+- 11.21 óta **egyetlen igazolás sem történt** (a `Jelenlét-ellenőrzés` lap még létre sem jött),
+  viszont **7 műszakból vontunk le 30 percet** (Napi jelenlét lap).
+- Ok valószínűleg: a webapp nem tud értesítést küldeni, a gomb csak akkor látszik, ha a takarító
+  pont az utolsó 20 percben megnyitja az appot. Ezt senki nem tudja / nem teszi meg.
+- Döntés kell: tájékoztatni a takarítókat; szélesebb ablak; emlékeztető (pl. e-mail/SMS a vezetőnek);
+  vagy a levonás felfüggesztése, amíg nem működik. A már levont 30 percek visszaírása is kérdés.
