@@ -583,7 +583,7 @@ let MUNKAMENET = null, ADAT = null, ELTOLAS = 0, ORAK = [], valasztott = null, O
     jelen.forEach(j => {
       let resz, jobb, jcls;
       if (j.allapot === 'most') { resz = j.obj + ' · MOST kell megnyomnia, ' + j.lejar + '-ig'; jobb = 'eddig ' + j.lejar; jcls = 'piros'; }
-      else if (j.allapot === 'lejart') { resz = j.obj + ' · nem igazolta (' + j.lejar + '-ig lehetett)'; jobb = '−' + j.levonas + ' perc'; jcls = 'piros'; }
+      else if (j.allapot === 'lejart') { resz = j.obj + ' · nem igazolta (' + j.lejar + '-ig lehetett)'; jobb = j.levonas ? '−' + j.levonas + ' perc' : 'nincs levonás'; jcls = j.levonas ? 'piros' : 'halvany'; }
       else if (j.allapot === 'kesz') { resz = j.obj + ' · igazolta'; jobb = '✓ ' + j.kesz; jcls = 'zold'; }
       else { resz = j.obj + ' · gomb ' + j.nyit + '–' + j.lejar + ' között'; jobb = j.nyit + '-tól'; jcls = 'halvany'; }
       const [s] = sor(j.nev, resz, jobb, jcls, 'jelen-' + j.allapot);

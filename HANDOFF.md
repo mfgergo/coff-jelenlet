@@ -24,7 +24,7 @@ _Utoljára frissítve: 2026-11-26_
 - [ ] **Elszámolás lap kitöltése** minden területre. Most csak a Westend van kitöltve, a többi alapból havi, 10-i kifizetéssel.
 - [ ] **Hungexpo 2-es kapu és 33-as épület címe** javítandó: mindkettőnél „F1 épület” áll.
 - [ ] **Területek lap:** csak a Westendnek van vezetője.
-- [ ] **A már levont 7 × 30 perc** (11.21–25.) visszaírása? – a felhasználó döntésére vár
+- [x] **A már levont 7 × 30 perc visszaadva** (2026-11-26): `JELEN_LEVONAS_KEZDET_MS` – levonás csak az ezutáni érkezésekre. A lapok a 3:00-s frissítéskor (vagy a Beállításokban az „Összesítő frissítése most” pipára) frissülnek.
 - [ ] Napi bérköltség objektumonként (eredeti ötlet; az órabér oszlop már megvan)
 - [ ] Éles csalási próba a takarítókkal
 - [ ] A dokumentáció (`README.md`) frissítése a valós kód alapján

@@ -22,7 +22,10 @@ const MUSZAK_TURELEM_PERC = 0;      // a műszak végén pontban áll le automat
 const JELEN_LEJARAT_PERC = 0;       // a „Jelen vagyok” gombot a műszak vége előtt legkésőbb ennyi perccel kell megnyomni
 const JELEN_LEVONAS_PERC = 30;      // ha nem nyomja meg, ennyi percet vonunk le a műszakból
 const JELEN_MIN_ABLAK_PERC = 20;    // a gomb legalább ennyi ideig elérhető a lejárat előtt
-const JELEN_KEZDET_MS = 1795256437934; // a bevezetés pillanata: korábbi érkezésekre nem vonunk le
+const JELEN_KEZDET_MS = 1795256437934; // a bevezetés pillanata: korábbi érkezésekre nincs jelenlét-ellenőrzés
+// Levonás csak az ennél későbbi érkezésekre (2026-11-26 19:28): a 11.21–26. közötti levonásokat visszaadtuk,
+// mert a gomb láthatósága miatt senki nem tudott igazolni; mostantól a vezetői felület is jelzi, kinek kell nyomnia.
+const JELEN_LEVONAS_KEZDET_MS = 1795717695347;
 const LAP_JELEN = 'Jelenlét-ellenőrzés';
 const ALAP_KORZET = 150;             // méter, ha az objektumnál nincs megadva
 const TIPUSOK = ['Érkezés', 'Távozás'];
@@ -721,7 +724,7 @@ function vezetoAdat(munkamenet) {
     const kesz = igazolasok[s.dKod + '|' + s.t];
     const allapot = kesz ? 'kesz' : (most > ab.lejar ? 'lejart' : (most >= ab.nyit ? 'most' : 'kesobb'));
     jelen.push({ kod: b.kod, nev: b.nev, obj: b.obj, allapot: allapot, nyit: hm(ab.nyit), lejar: hm(ab.lejar),
-      nyitMs: ab.nyit, kesz: kesz ? hm(kesz) : '', levonas: JELEN_LEVONAS_PERC });
+      nyitMs: ab.nyit, kesz: kesz ? hm(kesz) : '', levonas: s.t >= JELEN_LEVONAS_KEZDET_MS ? JELEN_LEVONAS_PERC : 0 });
   });
   jelen.sort(function (a, b) { return jelenSorrend[a.allapot] - jelenSorrend[b.allapot] || a.nyitMs - b.nyitMs || a.nev.localeCompare(b.nev, 'hu'); });
   const figyelmeztetes = hianyzoTavozasok_(figyeloErtekek_().ora).map(function (e) {
@@ -2100,6 +2103,7 @@ function jelenIgazolasok_() {
 /** Igaz, ha a műszakból le kell vonni JELEN_LEVONAS_PERC percet (nem igazolta a jelenlétét a lejáratig). */
 function jelenLevonas_(erk, tav) {
   if (!erk || !tav || !(erk.t instanceof Date) || !(tav.t instanceof Date)) return false;
+  if (erk.t.getTime() < JELEN_LEVONAS_KEZDET_MS) return false;
   const ab = jelenAblak_(String(erk.oNev), String(erk.oKod), erk.t, String(erk.dKod), erk.m);
   if (!ab) return false;
   if (tav.t.getTime() < ab.lejar) return false; // a műszak vége előtt rendesen kijelentkezett (az automatikus leállítás pont a végén van)
