@@ -49,8 +49,8 @@ def token_():
         hiba('Hiányzik a CLASPRC_JSON titok a GitHub repó beállításaiból.')
     c = json.loads(nyers)
     adat = {
-        'client_id': keres(c, 'client_id'),
-        'client_secret': keres(c, 'client_secret'),
+        'client_id': keres(c, 'client_id') or keres(c, 'clientId'),
+        'client_secret': keres(c, 'client_secret') or keres(c, 'clientSecret'),
         'refresh_token': keres(c, 'refresh_token'),
         'grant_type': 'refresh_token',
     }
